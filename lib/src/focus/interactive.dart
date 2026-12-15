@@ -183,11 +183,7 @@ mixin InteractiveProvider<T extends InteractiveStatefulWidget> on State<T>
     if (!mounted) {
       return;
     }
-    focusNode.updateMetadata(
-      canFocus: canFocus,
-      focusOrder: focusOrder,
-      focusRect: focusRect,
-    );
+    _syncMetadata();
   }
 
   void _attachToScope() {

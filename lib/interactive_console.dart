@@ -48,5 +48,6 @@ export 'src/widgets/divider.dart';
 export 'src/widgets/flex.dart';
 export 'src/widgets/rich_text.dart';
 export 'src/widgets/scaffold.dart';
+export 'src/widgets/scroll_view.dart';
 export 'src/widgets/stack.dart';
 export 'src/widgets/text.dart';
