@@ -1,14 +1,23 @@
 import '../foundation/geometry.dart';
 import '../framework/build_context.dart';
 import '../framework/widget.dart';
+import '../rendering/border_style.dart';
 import '../rendering/color.dart';
+import '../rendering/text_style.dart';
 import 'basic.dart';
+import 'border.dart';
 
 /// A convenience widget that combines common painting, positioning, and sizing
 /// widgets ([Padding], [ColoredBox], [ConstrainedBox], [Align]).
 class const Container({
   /// Optional alignment for [child] within the container.
   final Alignment? alignment,
+
+  /// Optional border around the container.
+  final BorderStyle? border,
+
+  /// Optional style for [border].
+  final TextStyle? borderStyle,
 
   /// Optional background color.
   final Color? color,
@@ -43,6 +52,14 @@ class const Container({
 
     if (alignment != null) {
       current = Align(alignment: alignment!, child: current);
+    }
+
+    if (border != null && border != BorderStyle.none) {
+      current = Border(
+        borderStyle: border!,
+        style: borderStyle,
+        child: current,
+      );
     }
 
     if (color != null) {

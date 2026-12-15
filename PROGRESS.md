@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T4.4 — Decoration & overlay primitives
-**Last updated:** 2026-12-15T12:20:00-05:00
+**Active task:** T4.5 — Scaffold
+**Last updated:** 2026-12-15T12:28:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -41,8 +41,8 @@
 - [x] T4.1 Text & RichText
 - [x] T4.2 Box widgets
 - [x] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
-- [~] T4.4 Decoration & overlay primitives
-- [ ] T4.5 Scaffold
+- [x] T4.4 Decoration & overlay primitives
+- [~] T4.5 Scaffold
 
 ## Phase 5 — Theme, focus & interaction
 - [ ] T5.1 Theme
@@ -206,5 +206,11 @@
 - Deviations / follow-ups: none.
 
 ### T4.4 — Decoration & overlay primitives
-- Started: 2026-12-15T12:20:00-05:00
+- Started: 2026-12-15T12:20:00-05:00   Finished: 2026-12-15T12:28:00-05:00
+- Files: `lib/src/widgets/divider.dart`, `lib/src/widgets/border.dart`, `lib/src/widgets/stack.dart`, `lib/src/widgets/container.dart`, `lib/interactive_console.dart`, `test/widgets/decoration_stack_test.dart`
+- Public API: `Divider`, `VerticalDivider`, `Border`, `StackFit`, `StackParentData`, `Positioned`, `Stack`, plus `Container.border`/`borderStyle`.
+- Deviations / follow-ups: none.
+
+### T4.5 — Scaffold
+- Started: 2026-12-15T12:28:00-05:00
 -->
