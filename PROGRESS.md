@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T3.2 — Element tree & BuildOwner
-**Last updated:** 2026-12-15T11:18:00-05:00
+**Active task:** T3.3 — BuildContext & InheritedWidget
+**Last updated:** 2026-12-15T11:24:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -31,8 +31,8 @@
 
 ## Phase 3 — Framework core
 - [x] T3.1 Widget hierarchy
-- [~] T3.2 Element tree & BuildOwner
-- [ ] T3.3 BuildContext & InheritedWidget
+- [x] T3.2 Element tree & BuildOwner
+- [~] T3.3 BuildContext & InheritedWidget
 - [ ] T3.4 RenderWidget protocol
 - [ ] T3.5 Binding & run loop
 - [ ] T3.6 WidgetTester
@@ -158,5 +158,11 @@
 - Deviations / follow-ups: `BuildContext.theme` will be added as an extension in T5.1 once `Theme` exists.
 
 ### T3.2 — Element tree & BuildOwner
-- Started: 2026-12-15T11:18:00-05:00
+- Started: 2026-12-15T11:18:00-05:00   Finished: 2026-12-15T11:24:00-05:00
+- Files: `lib/src/framework/build_owner.dart`, `lib/src/framework/element.dart`, `lib/src/framework/widget.dart`, `lib/interactive_console.dart`, `test/framework/element_test.dart`
+- Public API: `BuildOwner`, `Element`, `ComponentElement`, `StatelessElement`, `StatefulElement`.
+- Deviations / follow-ups: `Element.updateChild` uses named parameters to satisfy `prefer_named_parameters`.
+
+### T3.3 — BuildContext & InheritedWidget
+- Started: 2026-12-15T11:24:00-05:00
 -->

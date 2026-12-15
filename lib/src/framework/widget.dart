@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import '../foundation/key.dart';
 import 'build_context.dart';
+import 'element.dart';
 
 /// Signature for callbacks with no arguments and no return value.
 typedef VoidCallback = void Function();
@@ -17,15 +18,24 @@ abstract class const Widget({
       oldWidget.runtimeType == newWidget.runtimeType &&
       oldWidget.key == newWidget.key;
 
+  /// Creates the [Element] that manages this widget in the tree.
+  Element createElement();
+
   /// Describes the part of the user interface represented by this widget.
   Widget build(BuildContext context);
 }
 
 /// A [Widget] that does not require mutable state.
-abstract class const StatelessWidget({super.key}) extends Widget {}
+abstract class const StatelessWidget({super.key}) extends Widget {
+  @override
+  Element createElement() => StatelessElement(this);
+}
 
 /// A [Widget] that has mutable [State].
 abstract class const StatefulWidget({super.key}) extends Widget {
+  @override
+  Element createElement() => StatefulElement(this);
+
   /// Creates the mutable state for this widget at a given location in the tree.
   @protected
   @factory

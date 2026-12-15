@@ -1,0 +1,400 @@
+// ignore_for_file: invalid_use_of_protected_member
+
+import 'package:meta/meta.dart';
+
+import '../foundation/geometry.dart';
+import '../foundation/key.dart';
+import '../terminal/capabilities.dart';
+import 'build_context.dart';
+import 'build_owner.dart';
+import 'widget.dart';
+
+/// Mutable instantiation of a [Widget] at a particular location in the tree.
+abstract class Element(var Widget _widget) implements BuildContext {
+  var _capabilities = TerminalCapabilities.full;
+  var _constraints = const BoxConstraints();
+  var _depth = 0;
+  var _dirty = true;
+  var _mounted = false;
+  BuildOwner? _owner;
+  var _paintOffset = Offset.zero;
+  Element? _parent;
+  Object? _slot;
+  var _terminalSize = Size.zero;
+
+  @override
+  TerminalCapabilities get capabilities => _capabilities;
+
+  @override
+  int get column => _paintOffset.dx;
+
+  @override
+  BoxConstraints get constraints => _constraints;
+
+  /// Tree depth (0 for the root element).
+  int get depth => _depth;
+
+  /// Whether this element needs to rebuild.
+  bool get dirty => _dirty;
+
+  @override
+  int get height => _constraints.hasBoundedHeight
+      ? _constraints.maxHeight
+      : _terminalSize.height;
+
+  @override
+  int get line => _paintOffset.dy;
+
+  @override
+  bool get mounted => _mounted;
+
+  /// The [BuildOwner] managing this element's rebuilds.
+  BuildOwner? get owner => _owner;
+
+  /// The parent element in the tree, or `null` for the root.
+  Element? get parent => _parent;
+
+  /// Slot identifier assigned by the parent element.
+  Object? get slot => _slot;
+
+  @override
+  Size get terminalSize => _terminalSize;
+
+  @override
+  Widget get widget => _widget;
+
+  @override
+  int get width => _constraints.hasBoundedWidth
+      ? _constraints.maxWidth
+      : _terminalSize.width;
+
+  /// Assigns the [BuildOwner] and root environment for the root element.
+  void assignOwner(
+    BuildOwner owner, {
+    TerminalCapabilities? capabilities,
+    Size? terminalSize,
+  }) {
+    _owner = owner;
+    if (capabilities != null) {
+      _capabilities = capabilities;
+    }
+    if (terminalSize != null) {
+      _terminalSize = terminalSize;
+    }
+  }
+
+  /// Clears the dirty flag (for subclasses implementing [performRebuild]).
+  @protected
+  void clearDirty() {
+    _dirty = false;
+  }
+
+  @override
+  T? dependOnInheritedWidgetOfExactType<T extends Widget>() => null;
+
+  @override
+  T? findAncestorStateOfType<T extends State<StatefulWidget>>() {
+    var current = _parent;
+    while (current != null) {
+      if (current is StatefulElement && current.state is T) {
+        return current.state as T;
+      }
+      current = current._parent;
+    }
+    return null;
+  }
+
+  @override
+  T? findAncestorWidgetOfExactType<T extends Widget>() {
+    var current = _parent;
+    while (current != null) {
+      if (current.widget is T) {
+        return current.widget as T;
+      }
+      current = current._parent;
+    }
+    return null;
+  }
+
+  /// Creates and mounts a new child element for [newWidget] at [slot].
+  @protected
+  Element inflateWidget(Widget newWidget, Object? slot) {
+    final child = newWidget.createElement();
+    child.mount(this, slot);
+    return child;
+  }
+
+  /// Marks this element dirty without scheduling a build (e.g. during update).
+  @protected
+  void markDirtyInternal() {
+    _dirty = true;
+  }
+
+  @override
+  void markNeedsBuild() {
+    if (!_mounted || _dirty) {
+      return;
+    }
+    _dirty = true;
+    _owner?.scheduleBuildFor(this);
+  }
+
+  /// Attaches this element to [parent] at [slot].
+  @mustCallSuper
+  void mount(Element? parent, Object? slot) {
+    _parent = parent;
+    _slot = slot;
+    _depth = parent == null ? 0 : parent._depth + 1;
+    _owner = parent?._owner ?? _owner;
+    if (parent != null) {
+      _capabilities = parent._capabilities;
+      _terminalSize = parent._terminalSize;
+      _constraints = parent._constraints;
+    }
+    _mounted = true;
+    final key = _widget.key;
+    if (key is GlobalKey) {
+      key.attachElement(this);
+    }
+  }
+
+  /// Subclasses implement this to update their children from [widget].
+  @protected
+  void performRebuild();
+
+  /// Rebuilds this element if it is dirty and mounted.
+  void rebuild() {
+    if (!_mounted || !_dirty) {
+      return;
+    }
+    performRebuild();
+  }
+
+  /// Detaches this element from the tree and releases resources.
+  @mustCallSuper
+  void unmount() {
+    final key = _widget.key;
+    if (key is GlobalKey && identical(key.currentElement, this)) {
+      key.attachElement(null);
+    }
+    visitChildren((child) => child.unmount());
+    _mounted = false;
+    _parent = null;
+    _owner = null;
+  }
+
+  /// Updates this element with a new [Widget] configuration of the same type/key.
+  @mustCallSuper
+  void update(covariant Widget newWidget) {
+    _widget = newWidget;
+  }
+
+  /// Updates the environment (constraints, terminal size, capabilities) passed
+  /// down to this element during layout/build.
+  @internal
+  void updateBuildEnvironment({
+    TerminalCapabilities? capabilities,
+    BoxConstraints? constraints,
+    Size? terminalSize,
+  }) {
+    if (capabilities != null) {
+      _capabilities = capabilities;
+    }
+    if (constraints != null) {
+      _constraints = constraints;
+    }
+    if (terminalSize != null) {
+      _terminalSize = terminalSize;
+    }
+  }
+
+  /// Reconciles [child] with [newWidget] at [slot].
+  @protected
+  Element? updateChild({Element? child, Widget? newWidget, Object? slot}) {
+    if (newWidget == null) {
+      child?.unmount();
+      return null;
+    }
+    if (child != null) {
+      if (Widget.canUpdate(child.widget, newWidget)) {
+        if (child.slot != slot) {
+          child._slot = slot;
+        }
+        child.update(newWidget);
+        return child;
+      }
+      child.unmount();
+    }
+    return inflateWidget(newWidget, slot);
+  }
+
+  /// Reconciles a list of [oldChildren] against [newWidgets] using keys when
+  /// present and positional matching otherwise.
+  @protected
+  List<Element> updateChildren(
+    List<Element> oldChildren,
+    List<Widget> newWidgets,
+  ) {
+    final result = List<Element?>.filled(newWidgets.length, null);
+    final keyedOld = <Key, Element>{};
+    final unkeyedOld = <Element>[];
+
+    for (final child in oldChildren) {
+      final k = child.widget.key;
+      if (k != null) {
+        keyedOld[k] = child;
+      } else {
+        unkeyedOld.add(child);
+      }
+    }
+
+    var unkeyedIndex = 0;
+    final reused = <Element>{};
+
+    for (var i = 0; i < newWidgets.length; i++) {
+      final newWidget = newWidgets[i];
+      final k = newWidget.key;
+      Element? match;
+      if (k != null) {
+        final candidate = keyedOld[k];
+        if (candidate != null &&
+            Widget.canUpdate(candidate.widget, newWidget)) {
+          match = candidate;
+          keyedOld.remove(k);
+        }
+      } else {
+        while (unkeyedIndex < unkeyedOld.length) {
+          final candidate = unkeyedOld[unkeyedIndex++];
+          if (Widget.canUpdate(candidate.widget, newWidget)) {
+            match = candidate;
+            break;
+          } else {
+            candidate.unmount();
+          }
+        }
+      }
+
+      if (match != null) {
+        match._slot = i;
+        match.update(newWidget);
+        reused.add(match);
+        result[i] = match;
+      } else {
+        result[i] = inflateWidget(newWidget, i);
+      }
+    }
+
+    for (final leftover in keyedOld.values) {
+      if (!reused.contains(leftover)) {
+        leftover.unmount();
+      }
+    }
+    while (unkeyedIndex < unkeyedOld.length) {
+      final leftover = unkeyedOld[unkeyedIndex++];
+      if (!reused.contains(leftover)) {
+        leftover.unmount();
+      }
+    }
+
+    return result.cast<Element>();
+  }
+
+  /// Updates the recorded paint [offset] from the last frame.
+  @internal
+  void updatePaintOffset(Offset offset) {
+    _paintOffset = offset;
+  }
+
+  /// Calls [visitor] for each direct child element.
+  void visitChildren(void Function(Element child) visitor) {}
+}
+
+/// Base [Element] for widgets that compose a single child via [build].
+abstract class ComponentElement(super.widget) extends Element {
+  Element? _child;
+
+  /// The current child element, if any.
+  Element? get child => _child;
+
+  /// Builds the child [Widget] for this component.
+  @protected
+  Widget build();
+
+  @override
+  void mount(Element? parent, Object? slot) {
+    super.mount(parent, slot);
+    markDirtyInternal();
+    performRebuild();
+  }
+
+  @override
+  void performRebuild() {
+    clearDirty();
+    final built = build();
+    _child = updateChild(child: _child, newWidget: built, slot: slot);
+  }
+
+  @override
+  void visitChildren(void Function(Element child) visitor) {
+    final c = _child;
+    if (c != null) {
+      visitor(c);
+    }
+  }
+}
+
+/// [Element] for a [StatelessWidget].
+class StatelessElement(StatelessWidget super.widget) extends ComponentElement {
+  @override
+  StatelessWidget get widget => super.widget as StatelessWidget;
+
+  @override
+  Widget build() => widget.build(this);
+
+  @override
+  void update(StatelessWidget newWidget) {
+    super.update(newWidget);
+    markDirtyInternal();
+    performRebuild();
+  }
+}
+
+/// [Element] for a [StatefulWidget].
+class StatefulElement(StatefulWidget super.widget) extends ComponentElement {
+  this : _state = widget.createState() {
+    _state.attach(this, widget);
+  }
+
+  final State<StatefulWidget> _state;
+
+  /// The [State] instance associated with this element.
+  State<StatefulWidget> get state => _state;
+
+  @override
+  StatefulWidget get widget => super.widget as StatefulWidget;
+
+  @override
+  Widget build() => _state.build(this);
+
+  @override
+  void mount(Element? parent, Object? slot) {
+    _state.initState();
+    super.mount(parent, slot);
+  }
+
+  @override
+  void unmount() {
+    super.unmount();
+    _state.dispose();
+  }
+
+  @override
+  void update(StatefulWidget newWidget) {
+    final oldWidget = widget;
+    super.update(newWidget);
+    _state.updateWidget(newWidget);
+    _state.didUpdateWidget(oldWidget);
+    markDirtyInternal();
+    performRebuild();
+  }
+}

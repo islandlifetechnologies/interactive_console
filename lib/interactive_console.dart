@@ -4,6 +4,8 @@ library;
 export 'src/foundation/geometry.dart';
 export 'src/foundation/key.dart';
 export 'src/framework/build_context.dart';
+export 'src/framework/build_owner.dart';
+export 'src/framework/element.dart';
 export 'src/framework/widget.dart';
 export 'src/input/hotkey.dart';
 export 'src/input/key_event.dart';
