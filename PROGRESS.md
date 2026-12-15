@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T4.1 — Text & RichText
-**Last updated:** 2026-12-15T11:52:00-05:00
+**Active task:** T4.2 — Box widgets
+**Last updated:** 2026-12-15T12:00:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -38,8 +38,8 @@
 - [x] T3.6 WidgetTester
 
 ## Phase 4 — Basic & layout widgets
-- [~] T4.1 Text & RichText
-- [ ] T4.2 Box widgets
+- [x] T4.1 Text & RichText
+- [~] T4.2 Box widgets
 - [ ] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
 - [ ] T4.4 Decoration & overlay primitives
 - [ ] T4.5 Scaffold
@@ -188,5 +188,11 @@
 - Deviations / follow-ups: `find` is a top-level const `_Finders` instance to satisfy `avoid_classes_with_only_static_members`.
 
 ### T4.1 — Text & RichText
-- Started: 2026-12-15T11:52:00-05:00
+- Started: 2026-12-15T11:52:00-05:00   Finished: 2026-12-15T12:00:00-05:00
+- Files: `lib/src/widgets/text.dart`, `lib/src/widgets/rich_text.dart`, `lib/interactive_console.dart`, `test/widgets/text_test.dart`
+- Public API: `Text`, `TextSpan`, `RichText`.
+- Deviations / follow-ups: none.
+
+### T4.2 — Box widgets
+- Started: 2026-12-15T12:00:00-05:00
 -->
