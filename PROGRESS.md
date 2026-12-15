@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T2.1 — Terminal interface + FakeTerminal
-**Last updated:** 2026-12-15T10:53:00-05:00
+**Active task:** T2.2 — IoTerminal
+**Last updated:** 2026-12-15T10:57:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -24,8 +24,8 @@
 - [x] T1.5 Frame renderer
 
 ## Phase 2 — Terminal & input
-- [~] T2.1 Terminal interface + FakeTerminal
-- [ ] T2.2 IoTerminal
+- [x] T2.1 Terminal interface + FakeTerminal
+- [~] T2.2 IoTerminal
 - [ ] T2.3 Key model & Hotkey
 - [ ] T2.4 KeyParser
 
@@ -128,5 +128,11 @@
 - Deviations / follow-ups: none.
 
 ### T2.1 — Terminal interface + FakeTerminal
-- Started: 2026-12-15T10:53:00-05:00
+- Started: 2026-12-15T10:53:00-05:00   Finished: 2026-12-15T10:57:00-05:00
+- Files: `lib/src/terminal/capabilities.dart`, `lib/src/terminal/terminal.dart`, `lib/src/terminal/fake_terminal.dart`, `lib/interactive_console.dart`, `lib/testing.dart`, `test/terminal/fake_terminal_test.dart`
+- Public API: `TerminalCapabilities`, `Terminal`, `FakeTerminal`.
+- Deviations / follow-ups: none.
+
+### T2.2 — IoTerminal
+- Started: 2026-12-15T10:57:00-05:00
 -->

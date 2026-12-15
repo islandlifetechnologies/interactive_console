@@ -11,3 +11,5 @@ export 'src/rendering/color.dart';
 export 'src/rendering/frame_renderer.dart';
 export 'src/rendering/text_layout.dart';
 export 'src/rendering/text_style.dart';
+export 'src/terminal/capabilities.dart';
+export 'src/terminal/terminal.dart';
