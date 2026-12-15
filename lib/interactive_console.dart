@@ -55,5 +55,6 @@ export 'src/widgets/scaffold.dart';
 export 'src/widgets/scroll_view.dart';
 export 'src/widgets/stack.dart';
 export 'src/widgets/table.dart';
+export 'src/widgets/tabs.dart';
 export 'src/widgets/text.dart';
 export 'src/widgets/text_box.dart';

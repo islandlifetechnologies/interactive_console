@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T7.7 — Tabs
-**Last updated:** 2026-12-15T15:00:00-05:00
+**Active task:** T7.8 — HelpDialog & Screen help
+**Last updated:** 2026-12-15T15:08:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -63,8 +63,8 @@
 - [x] T7.4 Checkbox & RadioButton
 - [x] T7.5 ChoiceList
 - [x] T7.6 TextBox
-- [~] T7.7 Tabs
-- [ ] T7.8 HelpDialog & Screen help
+- [x] T7.7 Tabs
+- [~] T7.8 HelpDialog & Screen help
 
 ## Phase 8 — run_builder-derived & extended widgets
 - [ ] T8.1 HotkeyBar & KeyHint
@@ -302,5 +302,11 @@
 - Deviations / follow-ups: none.
 
 ### T7.7 — Tabs
-- Started: 2026-12-15T15:00:00-05:00
+- Started: 2026-12-15T15:00:00-05:00   Finished: 2026-12-15T15:08:00-05:00
+- Files: `lib/src/widgets/tabs.dart`, `lib/interactive_console.dart`, `test/widgets/tabs_test.dart`
+- Public API: `Tab`, `TabController`, `Tabs`.
+- Deviations / follow-ups: none.
+
+### T7.8 — HelpDialog & Screen help
+- Started: 2026-12-15T15:08:00-05:00
 -->
