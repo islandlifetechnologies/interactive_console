@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T5.3 — InteractiveWidget, InteractiveProvider & traversal
-**Last updated:** 2026-12-15T12:48:00-05:00
+**Active task:** T5.4 — Button
+**Last updated:** 2026-12-15T13:02:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -47,8 +47,8 @@
 ## Phase 5 — Theme, focus & interaction
 - [x] T5.1 Theme
 - [x] T5.2 Focus core
-- [~] T5.3 InteractiveWidget, InteractiveProvider & traversal
-- [ ] T5.4 Button
+- [x] T5.3 InteractiveWidget, InteractiveProvider & traversal
+- [~] T5.4 Button
 
 ## Phase 6 — Navigation & dialogs
 - [ ] T6.1 Screen & hotkeys
@@ -230,5 +230,11 @@
 - Deviations / follow-ups: none.
 
 ### T5.3 — InteractiveWidget, InteractiveProvider & traversal
-- Started: 2026-12-15T12:48:00-05:00
+- Started: 2026-12-15T12:48:00-05:00   Finished: 2026-12-15T13:02:00-05:00
+- Files: `lib/src/focus/interactive.dart`, `lib/src/focus/traversal.dart`, `lib/src/focus/focusable.dart`, `lib/src/focus/focus_node.dart`, `lib/src/focus/focus_scope.dart`, `lib/src/framework/element.dart`, `lib/src/framework/binding.dart`, `lib/src/testing/widget_tester.dart`, `lib/interactive_console.dart`, `test/focus/traversal_test.dart`, `test/framework/inherited_widget_test.dart`
+- Public API: `KeyBinding`, `InteractiveWidget`, `InteractiveStatefulWidget`, `InteractiveProvider`, `TraversalDirection`, `ensureInitialFocus`, `handleFocusedNodeLost`, `handleFocusTraversal`, `moveFocusDirection`, `moveFocusNext`, `moveFocusPrevious`, `orderedInteractiveNodes`, `syncFocusRects`, `Focusable`, plus `WidgetTester.focused`/`interactiveWidgets`/`tab()`/`shiftTab()`.
+- Deviations / follow-ups: `StatefulElement` now calls `didChangeDependencies()` on initial mount (matching Flutter) so `InteractiveProvider` attaches to `FocusScope` immediately.
+
+### T5.4 — Button
+- Started: 2026-12-15T13:02:00-05:00
 -->

@@ -5,6 +5,7 @@ import 'package:clock/clock.dart';
 import 'package:meta/meta.dart';
 
 import '../focus/focus_scope.dart';
+import '../focus/traversal.dart';
 import '../foundation/geometry.dart';
 import '../input/hotkey.dart';
 import '../input/key_event.dart';
@@ -90,7 +91,11 @@ class ConsoleBinding({
         noColor: terminal.capabilities.noColor,
       ) {
     _buildOwner.onBuildScheduled = scheduleFrame;
-    _rootFocusScope = FocusScopeNode(debugLabel: 'root');
+    _focusManager.onTraversal = handleFocusTraversal;
+    _rootFocusScope = FocusScopeNode(
+      debugLabel: 'root',
+      onFocusedNodeLost: handleFocusedNodeLost,
+    );
     _focusManager.pushScope(_rootFocusScope);
   }
 
@@ -198,6 +203,12 @@ class ConsoleBinding({
 
     final nextBuffer = CellBuffer(height: size.height, width: size.width);
     root.performPaint(Canvas.fromBuffer(nextBuffer));
+
+    syncFocusRects(root);
+    final activeScope = _focusManager.activeScope;
+    if (activeScope != null) {
+      ensureInitialFocus(activeScope);
+    }
 
     final ansi = _renderer.render(
       full: _forceFullRepaint,

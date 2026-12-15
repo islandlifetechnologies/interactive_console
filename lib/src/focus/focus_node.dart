@@ -30,6 +30,7 @@ class FocusNode({
   int? _focusOrder;
   Rect _focusRect = Rect.zero;
   var _hasFocus = false;
+  Object? _interactive;
   FocusScopeNode? _scope;
 
   /// Whether this node is currently eligible to receive focus.
@@ -45,6 +46,9 @@ class FocusNode({
   /// Whether this node currently has focus in its [FocusScopeNode].
   bool get hasFocus => _hasFocus;
 
+  /// The [InteractiveWidget] bound to this node, if any.
+  Object? get interactive => _interactive;
+
   /// Whether [dispose] has been called.
   bool get isDisposed => _disposed;
 
@@ -56,6 +60,11 @@ class FocusNode({
     if (!_disposed && !_listeners.contains(listener)) {
       _listeners.add(listener);
     }
+  }
+
+  /// Binds the owning [InteractiveWidget] to this node.
+  void attachInteractive(Object? target) {
+    _interactive = target;
   }
 
   /// Attaches this node to [scope] (internal to [FocusScopeNode]).

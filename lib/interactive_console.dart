@@ -3,6 +3,9 @@ library;
 
 export 'src/focus/focus_node.dart';
 export 'src/focus/focus_scope.dart';
+export 'src/focus/focusable.dart';
+export 'src/focus/interactive.dart';
+export 'src/focus/traversal.dart';
 export 'src/foundation/geometry.dart';
 export 'src/foundation/key.dart';
 export 'src/framework/binding.dart';

@@ -66,18 +66,18 @@ void main() {
 
       expect(readerState.lastValue, 1);
       expect(readerState.builds, 1);
-      expect(readerState.depChanges, 0);
+      expect(readerState.depChanges, 1);
 
       // Same value -> no notification.
       root.update(_Config(value: 1, child: reader));
       owner.buildScope();
-      expect(readerState.depChanges, 0);
+      expect(readerState.depChanges, 1);
       expect(readerState.builds, 1);
 
       // Changed value -> notifies and rebuilds dependent.
       root.update(_Config(value: 2, child: reader));
       owner.buildScope();
-      expect(readerState.depChanges, 1);
+      expect(readerState.depChanges, 2);
       expect(readerState.builds, 2);
       expect(readerState.lastValue, 2);
 

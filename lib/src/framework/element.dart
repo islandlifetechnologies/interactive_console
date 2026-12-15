@@ -413,9 +413,14 @@ abstract class ComponentElement(super.widget) extends Element {
   @override
   void mount(Element? parent, Object? slot) {
     super.mount(parent, slot);
+    onMountBeforeFirstBuild();
     markDirtyInternal();
     performRebuild();
   }
+
+  /// Hook invoked after [super.mount] and before the initial [performRebuild].
+  @protected
+  void onMountBeforeFirstBuild() {}
 
   @override
   Size performLayout(BoxConstraints constraints, RenderLayoutContext context) {
@@ -498,9 +503,9 @@ class StatefulElement(StatefulWidget super.widget) extends ComponentElement {
   }
 
   @override
-  void mount(Element? parent, Object? slot) {
+  void onMountBeforeFirstBuild() {
     _state.initState();
-    super.mount(parent, slot);
+    _state.didChangeDependencies();
   }
 
   @override

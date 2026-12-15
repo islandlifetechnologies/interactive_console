@@ -89,12 +89,12 @@ class FocusScopeNode({
   /// Whether this scope is modal (traps events from reaching scopes below).
   final bool isModal = false,
 
+  /// Optional hook invoked when the focused node unmounts or becomes disabled.
+  var void Function(FocusScopeNode scope)? onFocusedNodeLost,
+
   /// Optional screen/dialog hotkey handler for this scope.
   var KeyEventHandler? onScreenHotkey,
 }) {
-  /// Optional hook invoked when the focused node unmounts or becomes disabled.
-  void Function(FocusScopeNode scope)? onFocusedNodeLost;
-
   final _nodes = <FocusNode>[];
   FocusNode? _focusedNode;
 

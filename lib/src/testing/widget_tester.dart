@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 // ignore: depend_on_referenced_packages
 import 'package:test/test.dart';
 
+import '../focus/interactive.dart';
+import '../focus/traversal.dart';
 import '../foundation/geometry.dart';
 import '../foundation/key.dart';
 import '../framework/binding.dart';
@@ -81,6 +83,21 @@ class WidgetTester({
       throw StateError('Call pumpWidget() before accessing binding.');
     }
     return b;
+  }
+
+  /// The currently focused [InteractiveWidget] in the active scope, if any.
+  InteractiveWidget? get focused {
+    final target = binding.focusManager.activeScope?.focusedNode?.interactive;
+    return target is InteractiveWidget ? target : null;
+  }
+
+  /// All enabled [InteractiveWidget]s in traversal order in the active scope.
+  List<InteractiveWidget> get interactiveWidgets {
+    final scope = binding.focusManager.activeScope;
+    if (scope == null) {
+      return const [];
+    }
+    return orderedInteractiveNodes(scope);
   }
 
   /// Plain-text lines currently rendered on the virtual terminal.
@@ -166,6 +183,9 @@ class WidgetTester({
     await pump();
   }
 
+  /// Sends a Shift+Tab key event and pumps a frame.
+  Future<void> shiftTab() => sendKey(LogicalKey.tab, shift: true);
+
   /// Finds the first [State] of type [T] in the widget tree, or `null`.
   T? state<T extends State<StatefulWidget>>() {
     final root = rootElement;
@@ -187,6 +207,9 @@ class WidgetTester({
     walk(root);
     return found;
   }
+
+  /// Sends a Tab key event and pumps a frame.
+  Future<void> tab() => sendKey(LogicalKey.tab);
 }
 
 class const _KeyFinder(final Key _target) extends Finder {
