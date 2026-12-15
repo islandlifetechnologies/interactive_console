@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T4.3 — Flex (Row/Column/Expanded/Flexible/Spacer)
-**Last updated:** 2026-12-15T12:12:00-05:00
+**Active task:** T4.4 — Decoration & overlay primitives
+**Last updated:** 2026-12-15T12:20:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -40,8 +40,8 @@
 ## Phase 4 — Basic & layout widgets
 - [x] T4.1 Text & RichText
 - [x] T4.2 Box widgets
-- [~] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
-- [ ] T4.4 Decoration & overlay primitives
+- [x] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
+- [~] T4.4 Decoration & overlay primitives
 - [ ] T4.5 Scaffold
 
 ## Phase 5 — Theme, focus & interaction
@@ -200,5 +200,11 @@
 - Deviations / follow-ups: `Canvas.drawText` now preserves the underlying cell's `background` when `style.background == null` so `ColoredBox`/`Container` backgrounds show behind `Text` children; fixed `layoutTextLines` height-truncation ellipsis when a line exactly fills `maxWidth`. `Container.border` will be added in T4.4.
 
 ### T4.3 — Flex (Row/Column/Expanded/Flexible/Spacer)
-- Started: 2026-12-15T12:12:00-05:00
+- Started: 2026-12-15T12:12:00-05:00   Finished: 2026-12-15T12:20:00-05:00
+- Files: `lib/src/widgets/flex.dart`, `lib/interactive_console.dart`, `test/widgets/flex_test.dart`
+- Public API: `Axis`, `CrossAxisAlignment`, `FlexFit`, `MainAxisAlignment`, `MainAxisSize`, `FlexParentData`, `Flexible`, `Expanded`, `Spacer`, `Flex`, `Row`, `Column`.
+- Deviations / follow-ups: none.
+
+### T4.4 — Decoration & overlay primitives
+- Started: 2026-12-15T12:20:00-05:00
 -->
