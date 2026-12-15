@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T3.1 — Widget hierarchy
-**Last updated:** 2026-12-15T11:10:00-05:00
+**Active task:** T3.2 — Element tree & BuildOwner
+**Last updated:** 2026-12-15T11:18:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -30,8 +30,8 @@
 - [x] T2.4 KeyParser
 
 ## Phase 3 — Framework core
-- [~] T3.1 Widget hierarchy
-- [ ] T3.2 Element tree & BuildOwner
+- [x] T3.1 Widget hierarchy
+- [~] T3.2 Element tree & BuildOwner
 - [ ] T3.3 BuildContext & InheritedWidget
 - [ ] T3.4 RenderWidget protocol
 - [ ] T3.5 Binding & run loop
@@ -152,5 +152,11 @@
 - Deviations / follow-ups: none.
 
 ### T3.1 — Widget hierarchy
-- Started: 2026-12-15T11:10:00-05:00
+- Started: 2026-12-15T11:10:00-05:00   Finished: 2026-12-15T11:18:00-05:00
+- Files: `lib/src/foundation/key.dart`, `lib/src/framework/build_context.dart`, `lib/src/framework/widget.dart`, `lib/interactive_console.dart`, `test/framework/widget_test.dart`
+- Public API: `Key`, `LocalKey`, `UniqueKey`, `ValueKey`, `GlobalKey`, `BuildContext`, `VoidCallback`, `Widget`, `StatelessWidget`, `StatefulWidget`, `State`, `Builder`.
+- Deviations / follow-ups: `BuildContext.theme` will be added as an extension in T5.1 once `Theme` exists.
+
+### T3.2 — Element tree & BuildOwner
+- Started: 2026-12-15T11:18:00-05:00
 -->
