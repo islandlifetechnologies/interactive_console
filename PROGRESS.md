@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T6.4 — AlertDialog & ConfirmDialog
-**Last updated:** 2026-12-15T13:38:00-05:00
+**Active task:** T7.1 — ScrollView & ScrollController
+**Last updated:** 2026-12-15T13:45:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -54,10 +54,10 @@
 - [x] T6.1 Screen & hotkeys
 - [x] T6.2 Navigator, routes & Overlay
 - [x] T6.3 Dialog
-- [~] T6.4 AlertDialog & ConfirmDialog
+- [x] T6.4 AlertDialog & ConfirmDialog
 
 ## Phase 7 — Scrolling, data & input widgets
-- [ ] T7.1 ScrollView & ScrollController
+- [~] T7.1 ScrollView & ScrollController
 - [ ] T7.2 ListView
 - [ ] T7.3 Table
 - [ ] T7.4 Checkbox & RadioButton
@@ -260,5 +260,11 @@
 - Deviations / follow-ups: none.
 
 ### T6.4 — AlertDialog & ConfirmDialog
-- Started: 2026-12-15T13:38:00-05:00
+- Started: 2026-12-15T13:38:00-05:00   Finished: 2026-12-15T13:45:00-05:00
+- Files: `lib/src/navigation/alert_dialog.dart`, `lib/src/navigation/confirm_dialog.dart`, `lib/interactive_console.dart`, `test/navigation/alert_confirm_dialog_test.dart`
+- Public API: `showAlertDialog`, `AlertDialog`, `showConfirmDialog`.
+- Deviations / follow-ups: none.
+
+### T7.1 — ScrollView & ScrollController
+- Started: 2026-12-15T13:45:00-05:00
 -->
