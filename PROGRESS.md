@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T3.5 — Binding & run loop
-**Last updated:** 2026-12-15T11:36:00-05:00
+**Active task:** T3.6 — WidgetTester
+**Last updated:** 2026-12-15T11:45:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -34,8 +34,8 @@
 - [x] T3.2 Element tree & BuildOwner
 - [x] T3.3 BuildContext & InheritedWidget
 - [x] T3.4 RenderWidget protocol
-- [~] T3.5 Binding & run loop
-- [ ] T3.6 WidgetTester
+- [x] T3.5 Binding & run loop
+- [~] T3.6 WidgetTester
 
 ## Phase 4 — Basic & layout widgets
 - [ ] T4.1 Text & RichText
@@ -176,5 +176,11 @@
 - Deviations / follow-ups: none.
 
 ### T3.5 — Binding & run loop
-- Started: 2026-12-15T11:36:00-05:00
+- Started: 2026-12-15T11:36:00-05:00   Finished: 2026-12-15T11:45:00-05:00
+- Files: `lib/src/framework/binding.dart`, `lib/interactive_console.dart`, `test/framework/binding_test.dart`
+- Public API: `InputEventHandler`, `ConsoleAppController`, `ConsoleApp`, `ConsoleBinding`, `runConsoleApp`.
+- Deviations / follow-ups: `runConsoleApp` bridges errors out of `runZonedGuarded` via an external `Completer` so awaiting errors across the error-zone boundary completes cleanly.
+
+### T3.6 — WidgetTester
+- Started: 2026-12-15T11:45:00-05:00
 -->
