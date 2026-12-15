@@ -7,14 +7,17 @@ import '../foundation/key.dart';
 import '../terminal/capabilities.dart';
 import 'build_context.dart';
 import 'build_owner.dart';
+import 'inherited_widget.dart';
 import 'widget.dart';
 
 /// Mutable instantiation of a [Widget] at a particular location in the tree.
 abstract class Element(var Widget _widget) implements BuildContext {
   var _capabilities = TerminalCapabilities.full;
   var _constraints = const BoxConstraints();
+  Set<InheritedElement>? _dependencies;
   var _depth = 0;
   var _dirty = true;
+  Map<Type, InheritedElement>? _inheritedWidgets;
   var _mounted = false;
   BuildOwner? _owner;
   var _paintOffset = Offset.zero;
@@ -90,7 +93,23 @@ abstract class Element(var Widget _widget) implements BuildContext {
   }
 
   @override
-  T? dependOnInheritedWidgetOfExactType<T extends Widget>() => null;
+  T? dependOnInheritedWidgetOfExactType<T extends Widget>() {
+    final ancestor = _inheritedWidgets?[T];
+    if (ancestor == null) {
+      return null;
+    }
+    _dependencies ??= <InheritedElement>{};
+    if (_dependencies!.add(ancestor)) {
+      ancestor.addDependent(this);
+    }
+    return ancestor.widget as T;
+  }
+
+  /// Called when an [InheritedWidget] that this element depends on changes.
+  @mustCallSuper
+  void didChangeDependencies() {
+    markNeedsBuild();
+  }
 
   @override
   T? findAncestorStateOfType<T extends State<StatefulWidget>>() {
@@ -151,6 +170,7 @@ abstract class Element(var Widget _widget) implements BuildContext {
       _terminalSize = parent._terminalSize;
       _constraints = parent._constraints;
     }
+    _updateInheritance();
     _mounted = true;
     final key = _widget.key;
     if (key is GlobalKey) {
@@ -177,7 +197,15 @@ abstract class Element(var Widget _widget) implements BuildContext {
     if (key is GlobalKey && identical(key.currentElement, this)) {
       key.attachElement(null);
     }
+    final deps = _dependencies;
+    if (deps != null) {
+      for (final dep in deps) {
+        dep.removeDependent(this);
+      }
+      _dependencies = null;
+    }
     visitChildren((child) => child.unmount());
+    _inheritedWidgets = null;
     _mounted = false;
     _parent = null;
     _owner = null;
@@ -216,6 +244,12 @@ abstract class Element(var Widget _widget) implements BuildContext {
       return null;
     }
     if (child != null) {
+      if (child.widget == newWidget) {
+        if (child.slot != slot) {
+          child._slot = slot;
+        }
+        return child;
+      }
       if (Widget.canUpdate(child.widget, newWidget)) {
         if (child.slot != slot) {
           child._slot = slot;
@@ -307,6 +341,10 @@ abstract class Element(var Widget _widget) implements BuildContext {
 
   /// Calls [visitor] for each direct child element.
   void visitChildren(void Function(Element child) visitor) {}
+
+  void _updateInheritance() {
+    _inheritedWidgets = _parent?._inheritedWidgets;
+  }
 }
 
 /// Base [Element] for widgets that compose a single child via [build].
@@ -377,6 +415,12 @@ class StatefulElement(StatefulWidget super.widget) extends ComponentElement {
   Widget build() => _state.build(this);
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _state.didChangeDependencies();
+  }
+
+  @override
   void mount(Element? parent, Object? slot) {
     _state.initState();
     super.mount(parent, slot);
@@ -396,5 +440,51 @@ class StatefulElement(StatefulWidget super.widget) extends ComponentElement {
     _state.didUpdateWidget(oldWidget);
     markDirtyInternal();
     performRebuild();
+  }
+}
+
+/// [Element] for an [InheritedWidget] that tracks and notifies dependents.
+class InheritedElement(InheritedWidget super.widget) extends ComponentElement {
+  final _dependents = <Element>{};
+
+  @override
+  InheritedWidget get widget => super.widget as InheritedWidget;
+
+  /// Registers [dependent] to be notified when [widget] updates.
+  void addDependent(Element dependent) {
+    _dependents.add(dependent);
+  }
+
+  @override
+  Widget build() => widget.child;
+
+  /// Removes [dependent] from notification tracking.
+  void removeDependent(Element dependent) {
+    _dependents.remove(dependent);
+  }
+
+  @override
+  void update(InheritedWidget newWidget) {
+    final oldWidget = widget;
+    super.update(newWidget);
+    if (newWidget.updateShouldNotify(oldWidget)) {
+      for (final dependent in _dependents.toList()) {
+        if (dependent.mounted) {
+          dependent.didChangeDependencies();
+        }
+      }
+    }
+    markDirtyInternal();
+    performRebuild();
+  }
+
+  @override
+  void _updateInheritance() {
+    final incoming = _parent?._inheritedWidgets;
+    final map = incoming != null
+        ? Map<Type, InheritedElement>.of(incoming)
+        : <Type, InheritedElement>{};
+    map[widget.runtimeType] = this;
+    _inheritedWidgets = map;
   }
 }
