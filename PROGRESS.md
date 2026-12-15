@@ -7,7 +7,7 @@
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
 **Active task:** _none_
-**Last updated:** 2026-12-15T16:33:00-05:00
+**Last updated:** 2026-12-15T16:40:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -78,7 +78,7 @@
 
 ## Phase 9 — Examples, docs, release
 - [x] T9.1 Examples
-- [ ] T9.2 Keyboard accessibility audit
+- [x] T9.2 Keyboard accessibility audit
 - [ ] T9.3 Documentation
 - [ ] T9.4 Hardening
 - [ ] T9.5 run_builder migration guide
@@ -365,5 +365,11 @@
 - Started: 2026-12-15T16:23:00-05:00   Finished: 2026-12-15T16:33:00-05:00
 - Files: `example/package_selector.dart`, `example/runner_dashboard.dart`, `example/gallery.dart`, `test/examples_test.dart`
 - Public API: `PackageSelectorApp`, `RunnerDashboardApp`, `GalleryApp`.
+- Deviations / follow-ups: none.
+
+### T9.2 — Keyboard accessibility audit
+- Started: 2026-12-15T16:34:00-05:00   Finished: 2026-12-15T16:40:00-05:00
+- Files: `test/accessibility_audit_test.dart`
+- Public API: n/a (verification suite).
 - Deviations / follow-ups: none.
 -->
