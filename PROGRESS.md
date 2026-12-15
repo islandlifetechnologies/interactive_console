@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T6.1 — Screen & hotkeys
-**Last updated:** 2026-12-15T13:14:00-05:00
+**Active task:** T6.2 — Navigator, routes & Overlay
+**Last updated:** 2026-12-15T13:20:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -51,8 +51,8 @@
 - [x] T5.4 Button
 
 ## Phase 6 — Navigation & dialogs
-- [~] T6.1 Screen & hotkeys
-- [ ] T6.2 Navigator, routes & Overlay
+- [x] T6.1 Screen & hotkeys
+- [~] T6.2 Navigator, routes & Overlay
 - [ ] T6.3 Dialog
 - [ ] T6.4 AlertDialog & ConfirmDialog
 
@@ -242,5 +242,11 @@
 - Deviations / follow-ups: `ConsoleBinding.drawFrame` runs a second build/layout/paint pass when `ensureInitialFocus` dirties the tree on the initial frame so initial focus styling renders immediately.
 
 ### T6.1 — Screen & hotkeys
-- Started: 2026-12-15T13:14:00-05:00
+- Started: 2026-12-15T13:14:00-05:00   Finished: 2026-12-15T13:20:00-05:00
+- Files: `lib/src/navigation/screen.dart`, `lib/interactive_console.dart`, `test/navigation/screen_test.dart`
+- Public API: `ScreenController`, `Screen`.
+- Deviations / follow-ups: `Screen.onMaybePop` and `Screen.onShowHelp` hooks will be wired by `Navigator` (T6.2) and `HelpDialog` (T7.8).
+
+### T6.2 — Navigator, routes & Overlay
+- Started: 2026-12-15T13:20:00-05:00
 -->
