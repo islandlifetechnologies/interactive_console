@@ -55,6 +55,7 @@ export 'src/widgets/flex.dart';
 export 'src/widgets/hotkey_bar.dart';
 export 'src/widgets/key_hint.dart';
 export 'src/widgets/list_view.dart';
+export 'src/widgets/log_view.dart';
 export 'src/widgets/progress_bar.dart';
 export 'src/widgets/radio_button.dart';
 export 'src/widgets/rich_text.dart';
