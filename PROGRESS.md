@@ -7,7 +7,7 @@
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
 **Active task:** _none_
-**Last updated:** 2026-12-15T16:15:00-05:00
+**Last updated:** 2026-12-15T16:22:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -74,7 +74,7 @@
 - [x] T8.5 ProgressBar
 - [x] T8.6 Visibility
 - [x] T8.7 LogView
-- [ ] T8.8 Toast / Snackbar
+- [x] T8.8 Toast / Snackbar
 
 ## Phase 9 — Examples, docs, release
 - [ ] T9.1 Examples
@@ -353,5 +353,11 @@
 - Started: 2026-12-15T16:10:00-05:00   Finished: 2026-12-15T16:15:00-05:00
 - Files: `lib/src/widgets/log_view.dart`, `lib/interactive_console.dart`, `test/widgets/log_view_test.dart`
 - Public API: `LogView`.
+- Deviations / follow-ups: none.
+
+### T8.8 — Toast / Snackbar
+- Started: 2026-12-15T16:16:00-05:00   Finished: 2026-12-15T16:22:00-05:00
+- Files: `lib/src/widgets/toast.dart`, `lib/interactive_console.dart`, `test/widgets/toast_test.dart`
+- Public API: `ToastPosition`, `ToastHandle`, `Toast`, `showToast`.
 - Deviations / follow-ups: none.
 -->
