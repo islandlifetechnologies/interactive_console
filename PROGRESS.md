@@ -7,7 +7,7 @@
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
 **Active task:** _none_
-**Last updated:** 2026-12-15T16:22:00-05:00
+**Last updated:** 2026-12-15T16:33:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -77,7 +77,7 @@
 - [x] T8.8 Toast / Snackbar
 
 ## Phase 9 — Examples, docs, release
-- [ ] T9.1 Examples
+- [x] T9.1 Examples
 - [ ] T9.2 Keyboard accessibility audit
 - [ ] T9.3 Documentation
 - [ ] T9.4 Hardening
@@ -359,5 +359,11 @@
 - Started: 2026-12-15T16:16:00-05:00   Finished: 2026-12-15T16:22:00-05:00
 - Files: `lib/src/widgets/toast.dart`, `lib/interactive_console.dart`, `test/widgets/toast_test.dart`
 - Public API: `ToastPosition`, `ToastHandle`, `Toast`, `showToast`.
+- Deviations / follow-ups: none.
+
+### T9.1 — Examples
+- Started: 2026-12-15T16:23:00-05:00   Finished: 2026-12-15T16:33:00-05:00
+- Files: `example/package_selector.dart`, `example/runner_dashboard.dart`, `example/gallery.dart`, `test/examples_test.dart`
+- Public API: `PackageSelectorApp`, `RunnerDashboardApp`, `GalleryApp`.
 - Deviations / follow-ups: none.
 -->
