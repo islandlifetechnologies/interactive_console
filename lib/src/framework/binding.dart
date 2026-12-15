@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:clock/clock.dart';
 import 'package:meta/meta.dart';
 
+import '../focus/focus_scope.dart';
 import '../foundation/geometry.dart';
 import '../input/hotkey.dart';
 import '../input/key_event.dart';
@@ -82,20 +83,25 @@ class ConsoleBinding({
 }) {
   this
     : _buildOwner = BuildOwner(),
+      _focusManager = FocusManager(),
       _keyParser = KeyParser(),
       _renderer = FrameRenderer(
         colorDepth: terminal.capabilities.colorDepth,
         noColor: terminal.capabilities.noColor,
       ) {
     _buildOwner.onBuildScheduled = scheduleFrame;
+    _rootFocusScope = FocusScopeNode(debugLabel: 'root');
+    _focusManager.pushScope(_rootFocusScope);
   }
 
   static const _frameInterval = Duration(milliseconds: 16);
 
   final BuildOwner _buildOwner;
   final _exitCompleter = Completer<void>();
+  final FocusManager _focusManager;
   final KeyParser _keyParser;
   final FrameRenderer _renderer;
+  late final FocusScopeNode _rootFocusScope;
 
   var _disposed = false;
   var _forceFullRepaint = true;
@@ -111,6 +117,9 @@ class ConsoleBinding({
 
   /// Completes when [exit] is called.
   Future<void> get done => _exitCompleter.future;
+
+  /// The [FocusManager] coordinating focus scopes and key dispatch.
+  FocusManager get focusManager => _focusManager;
 
   /// Whether [exit] has been requested.
   bool get isExiting => _exitCompleter.isCompleted;
@@ -242,6 +251,9 @@ class ConsoleBinding({
       return;
     }
     if (event is KeyEvent) {
+      if (_focusManager.dispatchKey(event)) {
+        return;
+      }
       for (final entry in globalHotkeys.entries) {
         if (entry.key.matches(event)) {
           entry.value?.call();
@@ -274,12 +286,18 @@ class ConsoleBinding({
   Widget _wrapRoot(Widget home) {
     return ConsoleApp(
       controller: _BindingController(this),
-      child: MediaQuery(
-        data: MediaQueryData(
-          capabilities: terminal.capabilities,
-          size: terminal.size,
+      child: FocusManagerScope(
+        manager: _focusManager,
+        child: FocusScope(
+          node: _rootFocusScope,
+          child: MediaQuery(
+            data: MediaQueryData(
+              capabilities: terminal.capabilities,
+              size: terminal.size,
+            ),
+            child: Theme(data: theme ?? ConsoleThemeData.auto(), child: home),
+          ),
         ),
-        child: Theme(data: theme ?? ConsoleThemeData.auto(), child: home),
       ),
     );
   }

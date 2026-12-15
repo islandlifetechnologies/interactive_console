@@ -1,6 +1,8 @@
 /// A reusable, composable terminal UI package for Dart.
 library;
 
+export 'src/focus/focus_node.dart';
+export 'src/focus/focus_scope.dart';
 export 'src/foundation/geometry.dart';
 export 'src/foundation/key.dart';
 export 'src/framework/binding.dart';

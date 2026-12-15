@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T5.2 — Focus core
-**Last updated:** 2026-12-15T12:40:00-05:00
+**Active task:** T5.3 — InteractiveWidget, InteractiveProvider & traversal
+**Last updated:** 2026-12-15T12:48:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -46,8 +46,8 @@
 
 ## Phase 5 — Theme, focus & interaction
 - [x] T5.1 Theme
-- [~] T5.2 Focus core
-- [ ] T5.3 InteractiveWidget, InteractiveProvider & traversal
+- [x] T5.2 Focus core
+- [~] T5.3 InteractiveWidget, InteractiveProvider & traversal
 - [ ] T5.4 Button
 
 ## Phase 6 — Navigation & dialogs
@@ -224,5 +224,11 @@
 - Deviations / follow-ups: none.
 
 ### T5.2 — Focus core
-- Started: 2026-12-15T12:40:00-05:00
+- Started: 2026-12-15T12:40:00-05:00   Finished: 2026-12-15T12:48:00-05:00
+- Files: `lib/src/focus/focus_node.dart`, `lib/src/focus/focus_scope.dart`, `lib/src/framework/binding.dart`, `lib/interactive_console.dart`, `test/focus/focus_core_test.dart`
+- Public API: `KeyResult`, `KeyEventHandler`, `FocusNode`, `TraversalHandler`, `FocusManager`, `FocusScopeNode`, `FocusScope`, `FocusManagerScope`.
+- Deviations / follow-ups: none.
+
+### T5.3 — InteractiveWidget, InteractiveProvider & traversal
+- Started: 2026-12-15T12:48:00-05:00
 -->
