@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T7.5 — ChoiceList
-**Last updated:** 2026-12-15T14:35:00-05:00
+**Active task:** T7.6 — TextBox
+**Last updated:** 2026-12-15T14:46:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -61,8 +61,8 @@
 - [x] T7.2 ListView
 - [x] T7.3 Table
 - [x] T7.4 Checkbox & RadioButton
-- [~] T7.5 ChoiceList
-- [ ] T7.6 TextBox
+- [x] T7.5 ChoiceList
+- [~] T7.6 TextBox
 - [ ] T7.7 Tabs
 - [ ] T7.8 HelpDialog & Screen help
 
@@ -290,5 +290,11 @@
 - Deviations / follow-ups: none.
 
 ### T7.5 — ChoiceList
-- Started: 2026-12-15T14:35:00-05:00
+- Started: 2026-12-15T14:35:00-05:00   Finished: 2026-12-15T14:46:00-05:00
+- Files: `lib/src/widgets/choice_list.dart`, `lib/interactive_console.dart`, `test/widgets/choice_list_test.dart`
+- Public API: `Choice`, `ChoiceListController`, `ChoiceList`.
+- Deviations / follow-ups: none.
+
+### T7.6 — TextBox
+- Started: 2026-12-15T14:46:00-05:00
 -->

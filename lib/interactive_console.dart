@@ -44,6 +44,7 @@ export 'src/widgets/basic.dart';
 export 'src/widgets/border.dart';
 export 'src/widgets/button.dart';
 export 'src/widgets/checkbox.dart';
+export 'src/widgets/choice_list.dart';
 export 'src/widgets/container.dart';
 export 'src/widgets/divider.dart';
 export 'src/widgets/flex.dart';
