@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T2.2 — IoTerminal
-**Last updated:** 2026-12-15T10:57:00-05:00
+**Active task:** T2.3 — Key model & Hotkey
+**Last updated:** 2026-12-15T11:00:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -25,8 +25,8 @@
 
 ## Phase 2 — Terminal & input
 - [x] T2.1 Terminal interface + FakeTerminal
-- [~] T2.2 IoTerminal
-- [ ] T2.3 Key model & Hotkey
+- [x] T2.2 IoTerminal
+- [~] T2.3 Key model & Hotkey
 - [ ] T2.4 KeyParser
 
 ## Phase 3 — Framework core
@@ -134,5 +134,11 @@
 - Deviations / follow-ups: none.
 
 ### T2.2 — IoTerminal
-- Started: 2026-12-15T10:57:00-05:00
+- Started: 2026-12-15T10:57:00-05:00   Finished: 2026-12-15T11:00:00-05:00
+- Files: `lib/src/terminal/io_terminal.dart`, `lib/interactive_console.dart`, `test/terminal/io_terminal_test.dart`
+- Public API: `IoTerminal` (`detectCapabilities`, `detectDarkBackground`).
+- Deviations / follow-ups: none.
+
+### T2.3 — Key model & Hotkey
+- Started: 2026-12-15T11:00:00-05:00
 -->
