@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T7.2 — ListView
-**Last updated:** 2026-12-15T14:00:00-05:00
+**Active task:** T7.3 — Table
+**Last updated:** 2026-12-15T14:15:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -58,8 +58,8 @@
 
 ## Phase 7 — Scrolling, data & input widgets
 - [x] T7.1 ScrollView & ScrollController
-- [~] T7.2 ListView
-- [ ] T7.3 Table
+- [x] T7.2 ListView
+- [~] T7.3 Table
 - [ ] T7.4 Checkbox & RadioButton
 - [ ] T7.5 ChoiceList
 - [ ] T7.6 TextBox
@@ -272,5 +272,11 @@
 - Deviations / follow-ups: none.
 
 ### T7.2 — ListView
-- Started: 2026-12-15T14:00:00-05:00
+- Started: 2026-12-15T14:00:00-05:00   Finished: 2026-12-15T14:15:00-05:00
+- Files: `lib/src/widgets/list_view.dart`, `lib/interactive_console.dart`, `test/widgets/list_view_test.dart`
+- Public API: `IndexedWidgetBuilder`, `ListView`.
+- Deviations / follow-ups: none.
+
+### T7.3 — Table
+- Started: 2026-12-15T14:15:00-05:00
 -->

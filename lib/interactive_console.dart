@@ -46,6 +46,7 @@ export 'src/widgets/button.dart';
 export 'src/widgets/container.dart';
 export 'src/widgets/divider.dart';
 export 'src/widgets/flex.dart';
+export 'src/widgets/list_view.dart';
 export 'src/widgets/rich_text.dart';
 export 'src/widgets/scaffold.dart';
 export 'src/widgets/scroll_view.dart';
