@@ -26,6 +26,8 @@ export 'src/rendering/text_style.dart';
 export 'src/terminal/capabilities.dart';
 export 'src/terminal/io_terminal.dart';
 export 'src/terminal/terminal.dart';
+export 'src/theme/console_theme_data.dart';
+export 'src/theme/theme.dart';
 export 'src/widgets/basic.dart';
 export 'src/widgets/border.dart';
 export 'src/widgets/container.dart';

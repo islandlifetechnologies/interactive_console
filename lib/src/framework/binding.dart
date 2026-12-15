@@ -13,6 +13,8 @@ import '../rendering/canvas.dart';
 import '../rendering/frame_renderer.dart';
 import '../terminal/io_terminal.dart';
 import '../terminal/terminal.dart';
+import '../theme/console_theme_data.dart';
+import '../theme/theme.dart';
 import 'build_context.dart';
 import 'build_owner.dart';
 import 'element.dart';
@@ -74,6 +76,9 @@ class ConsoleBinding({
 
   /// The target terminal.
   required final Terminal terminal,
+
+  /// Initial theme for the app (defaults to [ConsoleThemeData.auto]).
+  final ConsoleThemeData? theme,
 }) {
   this
     : _buildOwner = BuildOwner(),
@@ -274,7 +279,7 @@ class ConsoleBinding({
           capabilities: terminal.capabilities,
           size: terminal.size,
         ),
-        child: home,
+        child: Theme(data: theme ?? ConsoleThemeData.auto(), child: home),
       ),
     );
   }
@@ -289,6 +294,7 @@ Future<void> runConsoleApp(
   Map<Hotkey, HotkeyCallback?> globalHotkeys = const {},
   bool? handleSignals,
   Terminal? terminal,
+  ConsoleThemeData? theme,
 }) async {
   final ownTerminal = terminal == null;
   final activeTerminal = terminal ?? IoTerminal();
@@ -297,6 +303,7 @@ Future<void> runConsoleApp(
     exitOnCtrlC: exitOnCtrlC,
     globalHotkeys: globalHotkeys,
     terminal: activeTerminal,
+    theme: theme,
   );
 
   StreamSubscription<ProcessSignal>? sigIntSub;

@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T5.1 — Theme
-**Last updated:** 2026-12-15T12:34:00-05:00
+**Active task:** T5.2 — Focus core
+**Last updated:** 2026-12-15T12:40:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -45,8 +45,8 @@
 - [x] T4.5 Scaffold
 
 ## Phase 5 — Theme, focus & interaction
-- [~] T5.1 Theme
-- [ ] T5.2 Focus core
+- [x] T5.1 Theme
+- [~] T5.2 Focus core
 - [ ] T5.3 InteractiveWidget, InteractiveProvider & traversal
 - [ ] T5.4 Button
 
@@ -218,5 +218,11 @@
 - Deviations / follow-ups: none.
 
 ### T5.1 — Theme
-- Started: 2026-12-15T12:34:00-05:00
+- Started: 2026-12-15T12:34:00-05:00   Finished: 2026-12-15T12:40:00-05:00
+- Files: `lib/src/theme/console_theme_data.dart`, `lib/src/theme/theme.dart`, `lib/src/framework/binding.dart`, `lib/interactive_console.dart`, `test/theme/theme_test.dart`
+- Public API: `ConsoleThemeData`, `Theme`, `BuildContextTheme`.
+- Deviations / follow-ups: none.
+
+### T5.2 — Focus core
+- Started: 2026-12-15T12:40:00-05:00
 -->
