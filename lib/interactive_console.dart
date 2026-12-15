@@ -48,6 +48,7 @@ export 'src/widgets/checkbox.dart';
 export 'src/widgets/choice_list.dart';
 export 'src/widgets/container.dart';
 export 'src/widgets/divider.dart';
+export 'src/widgets/dot_leader.dart';
 export 'src/widgets/flex.dart';
 export 'src/widgets/hotkey_bar.dart';
 export 'src/widgets/key_hint.dart';

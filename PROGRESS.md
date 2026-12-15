@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T8.2 — DotLeader / LeaderRow
-**Last updated:** 2026-12-15T15:30:00-05:00
+**Active task:** T8.3 — Status, time & Spinner widgets
+**Last updated:** 2026-12-15T15:35:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -68,8 +68,8 @@
 
 ## Phase 8 — run_builder-derived & extended widgets
 - [x] T8.1 HotkeyBar & KeyHint
-- [~] T8.2 DotLeader / LeaderRow
-- [ ] T8.3 Status, time & Spinner widgets
+- [x] T8.2 DotLeader / LeaderRow
+- [~] T8.3 Status, time & Spinner widgets
 - [ ] T8.4 Async builders & notifiers
 - [ ] T8.5 ProgressBar
 - [ ] T8.6 Visibility
@@ -320,5 +320,11 @@
 - Deviations / follow-ups: none.
 
 ### T8.2 — DotLeader / LeaderRow
-- Started: 2026-12-15T15:30:00-05:00
+- Started: 2026-12-15T15:30:00-05:00   Finished: 2026-12-15T15:35:00-05:00
+- Files: `lib/src/widgets/dot_leader.dart`, `lib/interactive_console.dart`, `test/widgets/dot_leader_test.dart`
+- Public API: `formatDotGap`, `DotLeader`, `LeaderRow`.
+- Deviations / follow-ups: none.
+
+### T8.3 — Status, time & Spinner widgets
+- Started: 2026-12-15T15:35:00-05:00
 -->
