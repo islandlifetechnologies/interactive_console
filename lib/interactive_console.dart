@@ -35,6 +35,7 @@ export 'src/theme/console_theme_data.dart';
 export 'src/theme/theme.dart';
 export 'src/widgets/basic.dart';
 export 'src/widgets/border.dart';
+export 'src/widgets/button.dart';
 export 'src/widgets/container.dart';
 export 'src/widgets/divider.dart';
 export 'src/widgets/flex.dart';

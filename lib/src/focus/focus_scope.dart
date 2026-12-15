@@ -1,5 +1,6 @@
 import '../framework/build_context.dart';
 import '../framework/inherited_widget.dart';
+import '../input/hotkey.dart';
 import '../input/key_event.dart';
 import 'focus_node.dart';
 
@@ -96,6 +97,7 @@ class FocusScopeNode({
   var KeyEventHandler? onScreenHotkey,
 }) {
   final _nodes = <FocusNode>[];
+  final _shortcuts = <Hotkey, void Function()>{};
   FocusNode? _focusedNode;
 
   /// The currently focused [FocusNode] in this scope, if any.
@@ -103,6 +105,10 @@ class FocusScopeNode({
 
   /// Registered [FocusNode]s in this scope.
   List<FocusNode> get nodes => List<FocusNode>.unmodifiable(_nodes);
+
+  /// Registered widget shortcuts (e.g. from `Button.shortcut`) in this scope.
+  Map<Hotkey, void Function()> get shortcuts =>
+      Map<Hotkey, void Function()>.unmodifiable(_shortcuts);
 
   /// Called when the currently focused node becomes disabled/unfocusable.
   void handleFocusedNodeDisabled(FocusNode node) {
@@ -118,6 +124,11 @@ class FocusScopeNode({
       _nodes.add(node);
       node.attachScope(this);
     }
+  }
+
+  /// Registers a widget [shortcut] callback in this scope.
+  void registerShortcut(Hotkey hotkey, void Function() callback) {
+    _shortcuts[hotkey] = callback;
   }
 
   /// Moves focus to [node] (or clears focus when `null`).
@@ -148,6 +159,11 @@ class FocusScopeNode({
     if (wasFocused) {
       onFocusedNodeLost?.call(this);
     }
+  }
+
+  /// Unregisters a widget [shortcut] from this scope.
+  void unregisterShortcut(Hotkey hotkey) {
+    _shortcuts.remove(hotkey);
   }
 }
 

@@ -201,13 +201,20 @@ class ConsoleBinding({
     );
     root.performLayout(BoxConstraints.tight(size), layoutCtx);
 
-    final nextBuffer = CellBuffer(height: size.height, width: size.width);
+    var nextBuffer = CellBuffer(height: size.height, width: size.width);
     root.performPaint(Canvas.fromBuffer(nextBuffer));
 
     syncFocusRects(root);
     final activeScope = _focusManager.activeScope;
     if (activeScope != null) {
       ensureInitialFocus(activeScope);
+      if (_buildOwner.hasDirtyElements) {
+        _buildOwner.buildScope();
+        root.performLayout(BoxConstraints.tight(size), layoutCtx);
+        nextBuffer = CellBuffer(height: size.height, width: size.width);
+        root.performPaint(Canvas.fromBuffer(nextBuffer));
+        syncFocusRects(root);
+      }
     }
 
     final ansi = _renderer.render(

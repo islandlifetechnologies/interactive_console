@@ -1,11 +1,32 @@
 import 'dart:math' as math;
 
 import '../foundation/geometry.dart';
+import '../framework/build_context.dart';
+import '../framework/inherited_widget.dart';
 import '../framework/render_widget.dart';
+import '../framework/widget.dart';
 import '../rendering/char_width.dart';
 import '../rendering/color.dart';
 import '../rendering/text_layout.dart';
 import '../rendering/text_style.dart';
+
+/// Propagates a default [TextStyle] to descendant [Text] widgets.
+class const DefaultTextStyle({
+  super.key,
+
+  /// The style inherited by descendant [Text] widgets.
+  required final TextStyle style,
+
+  required super.child,
+}) extends InheritedWidget {
+  /// Returns the nearest [DefaultTextStyle.style], or `null` if none exists.
+  static TextStyle? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<DefaultTextStyle>()?.style;
+
+  @override
+  bool updateShouldNotify(DefaultTextStyle oldWidget) =>
+      style != oldWidget.style;
+}
 
 /// Displays a string of text with optional styling, alignment, wrapping, and
 /// overflow truncation.
@@ -38,11 +59,38 @@ class const Text(
 
   /// Base style for the text.
   final TextStyle? style,
+}) extends StatelessWidget {
+  @override
+  String toString() => 'Text("$data")';
+
+  @override
+  Widget build(BuildContext context) {
+    final inherited = DefaultTextStyle.maybeOf(context) ?? TextStyle.empty;
+    final effectiveStyle = inherited
+        .merge(style)
+        .copyWith(background: background, foreground: foreground);
+    return _RenderText(
+      data,
+      alignment: alignment,
+      maxHeight: maxHeight,
+      maxWidth: maxWidth,
+      overflow: overflow,
+      softWrap: softWrap,
+      style: effectiveStyle,
+    );
+  }
+}
+
+class const _RenderText(
+  final String data, {
+  required final TextAlignment alignment,
+  final int? maxHeight,
+  final int? maxWidth,
+  required final TextOverflow overflow,
+  required final bool softWrap,
+  required final TextStyle style,
 }) extends RenderWidget {
-  TextStyle get _effectiveStyle => (style ?? TextStyle.empty).copyWith(
-    background: background,
-    foreground: foreground,
-  );
+  TextStyle get _effectiveStyle => style;
 
   @override
   int computeIntrinsicHeight(int width, RenderLayoutContext context) {
@@ -162,9 +210,6 @@ class const Text(
       );
     }
   }
-
-  @override
-  String toString() => 'Text("$data")';
 
   int? _resolveMaxHeight(int? constraintMax) {
     if (maxHeight != null && constraintMax != null) {

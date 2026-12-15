@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T5.4 — Button
-**Last updated:** 2026-12-15T13:02:00-05:00
+**Active task:** T6.1 — Screen & hotkeys
+**Last updated:** 2026-12-15T13:14:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -48,10 +48,10 @@
 - [x] T5.1 Theme
 - [x] T5.2 Focus core
 - [x] T5.3 InteractiveWidget, InteractiveProvider & traversal
-- [~] T5.4 Button
+- [x] T5.4 Button
 
 ## Phase 6 — Navigation & dialogs
-- [ ] T6.1 Screen & hotkeys
+- [~] T6.1 Screen & hotkeys
 - [ ] T6.2 Navigator, routes & Overlay
 - [ ] T6.3 Dialog
 - [ ] T6.4 AlertDialog & ConfirmDialog
@@ -236,5 +236,11 @@
 - Deviations / follow-ups: `StatefulElement` now calls `didChangeDependencies()` on initial mount (matching Flutter) so `InteractiveProvider` attaches to `FocusScope` immediately.
 
 ### T5.4 — Button
-- Started: 2026-12-15T13:02:00-05:00
+- Started: 2026-12-15T13:02:00-05:00   Finished: 2026-12-15T13:14:00-05:00
+- Files: `lib/src/widgets/button.dart`, `lib/src/widgets/text.dart`, `lib/src/focus/focus_scope.dart`, `lib/src/framework/binding.dart`, `lib/interactive_console.dart`, `test/widgets/button_test.dart`
+- Public API: `ButtonStyle`, `Button`, `DefaultTextStyle`, plus `FocusScopeNode.shortcuts`/`registerShortcut`/`unregisterShortcut`.
+- Deviations / follow-ups: `ConsoleBinding.drawFrame` runs a second build/layout/paint pass when `ensureInitialFocus` dirties the tree on the initial frame so initial focus styling renders immediately.
+
+### T6.1 — Screen & hotkeys
+- Started: 2026-12-15T13:14:00-05:00
 -->
