@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T1.5 — Frame renderer
-**Last updated:** 2026-12-15T10:49:00-05:00
+**Active task:** T2.1 — Terminal interface + FakeTerminal
+**Last updated:** 2026-12-15T10:53:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -21,10 +21,10 @@
 - [x] T1.2 Colors & styles
 - [x] T1.3 Text measurement & layout
 - [x] T1.4 Cell buffer & Canvas
-- [~] T1.5 Frame renderer
+- [x] T1.5 Frame renderer
 
 ## Phase 2 — Terminal & input
-- [ ] T2.1 Terminal interface + FakeTerminal
+- [~] T2.1 Terminal interface + FakeTerminal
 - [ ] T2.2 IoTerminal
 - [ ] T2.3 Key model & Hotkey
 - [ ] T2.4 KeyParser
@@ -122,5 +122,11 @@
 - Deviations / follow-ups: none.
 
 ### T1.5 — Frame renderer
-- Started: 2026-12-15T10:49:00-05:00
+- Started: 2026-12-15T10:49:00-05:00   Finished: 2026-12-15T10:53:00-05:00
+- Files: `lib/src/rendering/frame_renderer.dart`, `lib/interactive_console.dart`, `test/rendering/frame_renderer_test.dart`
+- Public API: `FrameRenderer`.
+- Deviations / follow-ups: none.
+
+### T2.1 — Terminal interface + FakeTerminal
+- Started: 2026-12-15T10:53:00-05:00
 -->

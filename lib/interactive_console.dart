@@ -8,5 +8,6 @@ export 'src/rendering/canvas.dart';
 export 'src/rendering/cell.dart';
 export 'src/rendering/char_width.dart';
 export 'src/rendering/color.dart';
+export 'src/rendering/frame_renderer.dart';
 export 'src/rendering/text_layout.dart';
 export 'src/rendering/text_style.dart';
