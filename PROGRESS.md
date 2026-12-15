@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T1.2 — Colors & styles
-**Last updated:** 2026-12-15T10:37:00-05:00
+**Active task:** T1.3 — Text measurement & layout
+**Last updated:** 2026-12-15T10:42:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -18,8 +18,8 @@
 
 ## Phase 1 — Foundation & rendering primitives
 - [x] T1.1 Geometry
-- [~] T1.2 Colors & styles
-- [ ] T1.3 Text measurement & layout
+- [x] T1.2 Colors & styles
+- [~] T1.3 Text measurement & layout
 - [ ] T1.4 Cell buffer & Canvas
 - [ ] T1.5 Frame renderer
 
@@ -104,5 +104,11 @@
 - Deviations / follow-ups: `EdgeInsets.fromLTRB`, `Rect.fromLTWH`, and `Rect.fromLTRB` use named parameters to satisfy `ilt_lints`'s `prefer_named_parameters`.
 
 ### T1.2 — Colors & styles
-- Started: 2026-12-15T10:37:00-05:00
+- Started: 2026-12-15T10:37:00-05:00   Finished: 2026-12-15T10:42:00-05:00
+- Files: `lib/src/rendering/color.dart`, `lib/src/rendering/text_style.dart`, `lib/src/rendering/ansi.dart`, `lib/interactive_console.dart`, `test/rendering/color_style_ansi_test.dart`
+- Public API: `ColorDepth`, `ColorKind`, `Color`, `TextStyle`, `ansiSgr`, `ansiMoveTo`, `stripAnsi`, `isNoColor`, and ANSI sequence constants.
+- Deviations / follow-ups: `ansi.dart` uses top-level functions/constants instead of an `Ansi` class to satisfy `avoid_classes_with_only_static_members`; `Color` RGB channels are `r`/`g`/`b` to avoid shadowing `Color.red`/`green`/`blue` static constants.
+
+### T1.3 — Text measurement & layout
+- Started: 2026-12-15T10:42:00-05:00
 -->
