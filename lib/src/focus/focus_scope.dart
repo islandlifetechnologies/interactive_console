@@ -1,5 +1,6 @@
 import '../framework/build_context.dart';
 import '../framework/inherited_widget.dart';
+import '../framework/widget.dart';
 import '../input/hotkey.dart';
 import '../input/key_event.dart';
 import 'focus_node.dart';
@@ -96,6 +97,7 @@ class FocusScopeNode({
   /// Optional screen/dialog hotkey handler for this scope.
   var KeyEventHandler? onScreenHotkey,
 }) {
+  final _listeners = <VoidCallback>[];
   final _nodes = <FocusNode>[];
   final _shortcuts = <Hotkey, void Function()>{};
   FocusNode? _focusedNode;
@@ -109,6 +111,13 @@ class FocusScopeNode({
   /// Registered widget shortcuts (e.g. from `Button.shortcut`) in this scope.
   Map<Hotkey, void Function()> get shortcuts =>
       Map<Hotkey, void Function()>.unmodifiable(_shortcuts);
+
+  /// Registers a listener called when [focusedNode] changes.
+  void addListener(VoidCallback listener) {
+    if (!_listeners.contains(listener)) {
+      _listeners.add(listener);
+    }
+  }
 
   /// Called when the currently focused node becomes disabled/unfocusable.
   void handleFocusedNodeDisabled(FocusNode node) {
@@ -131,6 +140,11 @@ class FocusScopeNode({
     _shortcuts[hotkey] = callback;
   }
 
+  /// Removes a previously registered [listener].
+  void removeListener(VoidCallback listener) {
+    _listeners.remove(listener);
+  }
+
   /// Moves focus to [node] (or clears focus when `null`).
   void setFocus(FocusNode? node) {
     if (node != null && (!_nodes.contains(node) || !node.canFocus)) {
@@ -143,6 +157,9 @@ class FocusScopeNode({
     _focusedNode = node;
     previous?.setHasFocus(false);
     node?.setHasFocus(true);
+    for (final listener in List<VoidCallback>.of(_listeners)) {
+      listener();
+    }
   }
 
   /// Unregisters [node] from this scope.
