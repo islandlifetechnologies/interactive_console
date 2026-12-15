@@ -1,0 +1,108 @@
+# interactive_console — Progress
+
+> Agents: follow the protocol in `PLAN.md` §0. Read this file first, resume any
+> `[~]` task, otherwise take the lowest-numbered `[ ]` task whose dependencies are
+> done. Update this file **before** starting and **after** finishing every task.
+
+**Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
+
+**Active task:** T1.2 — Colors & styles
+**Last updated:** 2026-12-15T10:37:00-05:00
+
+## Resolved Decisions
+- [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
+- [x] Table "equal width" = same width for every cell within a column (not all columns equal). Confirmed 2026-12-15.
+
+## Phase 0 — Project setup
+- [x] T0.1 Scaffold the package
+
+## Phase 1 — Foundation & rendering primitives
+- [x] T1.1 Geometry
+- [~] T1.2 Colors & styles
+- [ ] T1.3 Text measurement & layout
+- [ ] T1.4 Cell buffer & Canvas
+- [ ] T1.5 Frame renderer
+
+## Phase 2 — Terminal & input
+- [ ] T2.1 Terminal interface + FakeTerminal
+- [ ] T2.2 IoTerminal
+- [ ] T2.3 Key model & Hotkey
+- [ ] T2.4 KeyParser
+
+## Phase 3 — Framework core
+- [ ] T3.1 Widget hierarchy
+- [ ] T3.2 Element tree & BuildOwner
+- [ ] T3.3 BuildContext & InheritedWidget
+- [ ] T3.4 RenderWidget protocol
+- [ ] T3.5 Binding & run loop
+- [ ] T3.6 WidgetTester
+
+## Phase 4 — Basic & layout widgets
+- [ ] T4.1 Text & RichText
+- [ ] T4.2 Box widgets
+- [ ] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
+- [ ] T4.4 Decoration & overlay primitives
+- [ ] T4.5 Scaffold
+
+## Phase 5 — Theme, focus & interaction
+- [ ] T5.1 Theme
+- [ ] T5.2 Focus core
+- [ ] T5.3 InteractiveWidget, InteractiveProvider & traversal
+- [ ] T5.4 Button
+
+## Phase 6 — Navigation & dialogs
+- [ ] T6.1 Screen & hotkeys
+- [ ] T6.2 Navigator, routes & Overlay
+- [ ] T6.3 Dialog
+- [ ] T6.4 AlertDialog & ConfirmDialog
+
+## Phase 7 — Scrolling, data & input widgets
+- [ ] T7.1 ScrollView & ScrollController
+- [ ] T7.2 ListView
+- [ ] T7.3 Table
+- [ ] T7.4 Checkbox & RadioButton
+- [ ] T7.5 ChoiceList
+- [ ] T7.6 TextBox
+- [ ] T7.7 Tabs
+- [ ] T7.8 HelpDialog & Screen help
+
+## Phase 8 — run_builder-derived & extended widgets
+- [ ] T8.1 HotkeyBar & KeyHint
+- [ ] T8.2 DotLeader / LeaderRow
+- [ ] T8.3 Status, time & Spinner widgets
+- [ ] T8.4 Async builders & notifiers
+- [ ] T8.5 ProgressBar
+- [ ] T8.6 Visibility
+- [ ] T8.7 LogView
+- [ ] T8.8 Toast / Snackbar
+
+## Phase 9 — Examples, docs, release
+- [ ] T9.1 Examples
+- [ ] T9.2 Keyboard accessibility audit
+- [ ] T9.3 Documentation
+- [ ] T9.4 Hardening
+- [ ] T9.5 run_builder migration guide
+
+## Task Notes
+<!-- Append one entry per task when it starts/finishes:
+### T#.# — Title
+- Started: <timestamp>   Finished: <timestamp>
+- Files: ...
+- Public API: ...
+- Deviations / follow-ups: ...
+- Partial state (if interrupted): ...
+### T0.1 — Scaffold the package
+- Started: 2026-12-15T10:33:00-05:00   Finished: 2026-12-15T10:34:00-05:00
+- Files: `pubspec.yaml`, `analysis_options.yaml`, `lib/interactive_console.dart`, `lib/testing.dart`, `README.md`, `CHANGELOG.md`, `LICENSE`, `.gitignore`, `test/smoke_test.dart`
+- Public API: empty `interactive_console.dart` and `testing.dart` library barrels.
+- Deviations / follow-ups: none.
+
+### T1.1 — Geometry
+- Started: 2026-12-15T10:34:00-05:00   Finished: 2026-12-15T10:37:00-05:00
+- Files: `lib/src/foundation/geometry.dart`, `lib/interactive_console.dart`, `test/foundation/geometry_test.dart`
+- Public API: `infinity`, `Offset`, `Size`, `EdgeInsets`, `Rect`, `BoxConstraints`.
+- Deviations / follow-ups: `EdgeInsets.fromLTRB`, `Rect.fromLTWH`, and `Rect.fromLTRB` use named parameters to satisfy `ilt_lints`'s `prefer_named_parameters`.
+
+### T1.2 — Colors & styles
+- Started: 2026-12-15T10:37:00-05:00
+-->
