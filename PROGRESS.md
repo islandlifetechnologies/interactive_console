@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T7.3 — Table
-**Last updated:** 2026-12-15T14:15:00-05:00
+**Active task:** T7.4 — Checkbox & RadioButton
+**Last updated:** 2026-12-15T14:25:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -59,8 +59,8 @@
 ## Phase 7 — Scrolling, data & input widgets
 - [x] T7.1 ScrollView & ScrollController
 - [x] T7.2 ListView
-- [~] T7.3 Table
-- [ ] T7.4 Checkbox & RadioButton
+- [x] T7.3 Table
+- [~] T7.4 Checkbox & RadioButton
 - [ ] T7.5 ChoiceList
 - [ ] T7.6 TextBox
 - [ ] T7.7 Tabs
@@ -278,5 +278,11 @@
 - Deviations / follow-ups: none.
 
 ### T7.3 — Table
-- Started: 2026-12-15T14:15:00-05:00
+- Started: 2026-12-15T14:15:00-05:00   Finished: 2026-12-15T14:25:00-05:00
+- Files: `lib/src/widgets/table.dart`, `lib/interactive_console.dart`, `test/widgets/table_test.dart`
+- Public API: `TableSize`, `TableSpacing`, `Table` (`computeColumnWidths`).
+- Deviations / follow-ups: none.
+
+### T7.4 — Checkbox & RadioButton
+- Started: 2026-12-15T14:25:00-05:00
 -->
