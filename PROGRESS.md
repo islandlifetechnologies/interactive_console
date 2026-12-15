@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T4.5 — Scaffold
-**Last updated:** 2026-12-15T12:28:00-05:00
+**Active task:** T5.1 — Theme
+**Last updated:** 2026-12-15T12:34:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -42,10 +42,10 @@
 - [x] T4.2 Box widgets
 - [x] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
 - [x] T4.4 Decoration & overlay primitives
-- [~] T4.5 Scaffold
+- [x] T4.5 Scaffold
 
 ## Phase 5 — Theme, focus & interaction
-- [ ] T5.1 Theme
+- [~] T5.1 Theme
 - [ ] T5.2 Focus core
 - [ ] T5.3 InteractiveWidget, InteractiveProvider & traversal
 - [ ] T5.4 Button
@@ -212,5 +212,11 @@
 - Deviations / follow-ups: none.
 
 ### T4.5 — Scaffold
-- Started: 2026-12-15T12:28:00-05:00
+- Started: 2026-12-15T12:28:00-05:00   Finished: 2026-12-15T12:34:00-05:00
+- Files: `lib/src/widgets/scaffold.dart`, `lib/interactive_console.dart`, `test/widgets/scaffold_test.dart`
+- Public API: `Scaffold`.
+- Deviations / follow-ups: none.
+
+### T5.1 — Theme
+- Started: 2026-12-15T12:34:00-05:00
 -->
