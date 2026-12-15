@@ -19,6 +19,7 @@ export 'src/input/hotkey.dart';
 export 'src/input/key_event.dart';
 export 'src/input/key_parser.dart';
 export 'src/input/logical_key.dart';
+export 'src/navigation/dialog.dart';
 export 'src/navigation/navigator.dart';
 export 'src/navigation/overlay.dart';
 export 'src/navigation/route.dart';

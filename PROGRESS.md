@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T6.3 — Dialog
-**Last updated:** 2026-12-15T13:30:00-05:00
+**Active task:** T6.4 — AlertDialog & ConfirmDialog
+**Last updated:** 2026-12-15T13:38:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -53,8 +53,8 @@
 ## Phase 6 — Navigation & dialogs
 - [x] T6.1 Screen & hotkeys
 - [x] T6.2 Navigator, routes & Overlay
-- [~] T6.3 Dialog
-- [ ] T6.4 AlertDialog & ConfirmDialog
+- [x] T6.3 Dialog
+- [~] T6.4 AlertDialog & ConfirmDialog
 
 ## Phase 7 — Scrolling, data & input widgets
 - [ ] T7.1 ScrollView & ScrollController
@@ -254,5 +254,11 @@
 - Deviations / follow-ups: Covered opaque routes remain mounted inside `_Offstage` so widget state and focus nodes are preserved across push/pop.
 
 ### T6.3 — Dialog
-- Started: 2026-12-15T13:30:00-05:00
+- Started: 2026-12-15T13:30:00-05:00   Finished: 2026-12-15T13:38:00-05:00
+- Files: `lib/src/navigation/dialog.dart`, `lib/interactive_console.dart`, `test/navigation/dialog_test.dart`
+- Public API: `showDialog`, `DialogRoute`, `Dialog`.
+- Deviations / follow-ups: none.
+
+### T6.4 — AlertDialog & ConfirmDialog
+- Started: 2026-12-15T13:38:00-05:00
 -->
