@@ -11,6 +11,7 @@ import '../input/hotkey.dart';
 import '../input/key_event.dart';
 import '../input/key_parser.dart';
 import '../input/logical_key.dart';
+import '../navigation/overlay.dart';
 import '../rendering/canvas.dart';
 import '../rendering/frame_renderer.dart';
 import '../terminal/io_terminal.dart';
@@ -313,7 +314,10 @@ class ConsoleBinding({
               capabilities: terminal.capabilities,
               size: terminal.size,
             ),
-            child: Theme(data: theme ?? ConsoleThemeData.auto(), child: home),
+            child: Theme(
+              data: theme ?? ConsoleThemeData.auto(),
+              child: Overlay(child: home),
+            ),
           ),
         ),
       ),
