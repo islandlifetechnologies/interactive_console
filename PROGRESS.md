@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T2.3 — Key model & Hotkey
-**Last updated:** 2026-12-15T11:00:00-05:00
+**Active task:** T2.4 — KeyParser
+**Last updated:** 2026-12-15T11:04:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -26,8 +26,8 @@
 ## Phase 2 — Terminal & input
 - [x] T2.1 Terminal interface + FakeTerminal
 - [x] T2.2 IoTerminal
-- [~] T2.3 Key model & Hotkey
-- [ ] T2.4 KeyParser
+- [x] T2.3 Key model & Hotkey
+- [~] T2.4 KeyParser
 
 ## Phase 3 — Framework core
 - [ ] T3.1 Widget hierarchy
@@ -140,5 +140,11 @@
 - Deviations / follow-ups: none.
 
 ### T2.3 — Key model & Hotkey
-- Started: 2026-12-15T11:00:00-05:00
+- Started: 2026-12-15T11:00:00-05:00   Finished: 2026-12-15T11:04:00-05:00
+- Files: `lib/src/input/logical_key.dart`, `lib/src/input/key_event.dart`, `lib/src/input/hotkey.dart`, `lib/interactive_console.dart`, `test/input/hotkey_test.dart`
+- Public API: `LogicalKey`, `ConsoleInputEvent`, `KeyEvent`, `PasteEvent`, `HotkeyCallback`, `Hotkey`.
+- Deviations / follow-ups: none.
+
+### T2.4 — KeyParser
+- Started: 2026-12-15T11:04:00-05:00
 -->

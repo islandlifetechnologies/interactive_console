@@ -2,6 +2,9 @@
 library;
 
 export 'src/foundation/geometry.dart';
+export 'src/input/hotkey.dart';
+export 'src/input/key_event.dart';
+export 'src/input/logical_key.dart';
 export 'src/rendering/ansi.dart';
 export 'src/rendering/border_style.dart';
 export 'src/rendering/canvas.dart';
