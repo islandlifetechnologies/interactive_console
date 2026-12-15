@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T8.3 — Status, time & Spinner widgets
-**Last updated:** 2026-12-15T15:35:00-05:00
+**Active task:** T8.4 — Async builders & notifiers
+**Last updated:** 2026-12-15T15:46:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -69,8 +69,8 @@
 ## Phase 8 — run_builder-derived & extended widgets
 - [x] T8.1 HotkeyBar & KeyHint
 - [x] T8.2 DotLeader / LeaderRow
-- [~] T8.3 Status, time & Spinner widgets
-- [ ] T8.4 Async builders & notifiers
+- [x] T8.3 Status, time & Spinner widgets
+- [~] T8.4 Async builders & notifiers
 - [ ] T8.5 ProgressBar
 - [ ] T8.6 Visibility
 - [ ] T8.7 LogView
@@ -326,5 +326,11 @@
 - Deviations / follow-ups: none.
 
 ### T8.3 — Status, time & Spinner widgets
-- Started: 2026-12-15T15:35:00-05:00
+- Started: 2026-12-15T15:35:00-05:00   Finished: 2026-12-15T15:46:00-05:00
+- Files: `lib/src/widgets/status_text.dart`, `lib/src/widgets/time_text.dart`, `lib/src/widgets/spinner.dart`, `lib/interactive_console.dart`, `test/widgets/status_time_spinner_test.dart`
+- Public API: `StatusLevel`, `StatusText`, `Badge`, `formatClockTime`, `formatRoundedTenths`, `PeriodicBuilder`, `ElapsedText`, `ClockText`, `SpinnerStyle`, `Spinner`.
+- Deviations / follow-ups: none.
+
+### T8.4 — Async builders & notifiers
+- Started: 2026-12-15T15:46:00-05:00
 -->
