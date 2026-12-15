@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T2.4 — KeyParser
-**Last updated:** 2026-12-15T11:04:00-05:00
+**Active task:** T3.1 — Widget hierarchy
+**Last updated:** 2026-12-15T11:10:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -27,10 +27,10 @@
 - [x] T2.1 Terminal interface + FakeTerminal
 - [x] T2.2 IoTerminal
 - [x] T2.3 Key model & Hotkey
-- [~] T2.4 KeyParser
+- [x] T2.4 KeyParser
 
 ## Phase 3 — Framework core
-- [ ] T3.1 Widget hierarchy
+- [~] T3.1 Widget hierarchy
 - [ ] T3.2 Element tree & BuildOwner
 - [ ] T3.3 BuildContext & InheritedWidget
 - [ ] T3.4 RenderWidget protocol
@@ -146,5 +146,11 @@
 - Deviations / follow-ups: none.
 
 ### T2.4 — KeyParser
-- Started: 2026-12-15T11:04:00-05:00
+- Started: 2026-12-15T11:04:00-05:00   Finished: 2026-12-15T11:10:00-05:00
+- Files: `lib/src/input/key_parser.dart`, `lib/interactive_console.dart`, `test/input/key_parser_test.dart`
+- Public API: `KeyParser`.
+- Deviations / follow-ups: none.
+
+### T3.1 — Widget hierarchy
+- Started: 2026-12-15T11:10:00-05:00
 -->
