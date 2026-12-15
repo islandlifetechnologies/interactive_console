@@ -6,6 +6,7 @@ import '../framework/widget.dart';
 import '../input/hotkey.dart';
 import '../input/key_event.dart';
 import '../input/logical_key.dart';
+import '../widgets/visibility.dart';
 import 'focus_node.dart';
 import 'focus_scope.dart';
 
@@ -91,12 +92,13 @@ mixin InteractiveProvider<T extends InteractiveStatefulWidget> on State<T>
   /// Optional hook registered by an ancestor `ScrollView` to scroll [rect] into view.
   static void Function(Element target, Rect rect)? onEnsureVisible;
 
+  var _ancestorVisible = true;
   FocusNode? _ownedNode;
   FocusScopeNode? _registeredScope;
   var _wasFocused = false;
 
   @override
-  bool get canFocus => mounted && widget.enabled;
+  bool get canFocus => mounted && widget.enabled && _ancestorVisible;
 
   @override
   FocusNode get focusNode => widget.focusNode ?? _ownedNode!;
@@ -127,6 +129,7 @@ mixin InteractiveProvider<T extends InteractiveStatefulWidget> on State<T>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _ancestorVisible = Visibility.isVisible(context);
     _attachToScope();
   }
 

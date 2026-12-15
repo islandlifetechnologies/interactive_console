@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T8.6 — Visibility
-**Last updated:** 2026-12-15T16:02:00-05:00
+**Active task:** T8.7 — LogView
+**Last updated:** 2026-12-15T16:10:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -72,8 +72,8 @@
 - [x] T8.3 Status, time & Spinner widgets
 - [x] T8.4 Async builders & notifiers
 - [x] T8.5 ProgressBar
-- [~] T8.6 Visibility
-- [ ] T8.7 LogView
+- [x] T8.6 Visibility
+- [~] T8.7 LogView
 - [ ] T8.8 Toast / Snackbar
 
 ## Phase 9 — Examples, docs, release
@@ -344,5 +344,11 @@
 - Deviations / follow-ups: none.
 
 ### T8.6 — Visibility
-- Started: 2026-12-15T16:02:00-05:00
+- Started: 2026-12-15T16:02:00-05:00   Finished: 2026-12-15T16:10:00-05:00
+- Files: `lib/src/widgets/visibility.dart`, `lib/src/focus/interactive.dart`, `lib/interactive_console.dart`, `test/widgets/visibility_test.dart`
+- Public API: `Visibility`.
+- Deviations / follow-ups: none.
+
+### T8.7 — LogView
+- Started: 2026-12-15T16:10:00-05:00
 -->

@@ -68,3 +68,4 @@ export 'src/widgets/tabs.dart';
 export 'src/widgets/text.dart';
 export 'src/widgets/text_box.dart';
 export 'src/widgets/time_text.dart';
+export 'src/widgets/visibility.dart';
