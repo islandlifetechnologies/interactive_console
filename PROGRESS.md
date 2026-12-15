@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T1.3 — Text measurement & layout
-**Last updated:** 2026-12-15T10:42:00-05:00
+**Active task:** T1.4 — Cell buffer & Canvas
+**Last updated:** 2026-12-15T10:45:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -19,8 +19,8 @@
 ## Phase 1 — Foundation & rendering primitives
 - [x] T1.1 Geometry
 - [x] T1.2 Colors & styles
-- [~] T1.3 Text measurement & layout
-- [ ] T1.4 Cell buffer & Canvas
+- [x] T1.3 Text measurement & layout
+- [~] T1.4 Cell buffer & Canvas
 - [ ] T1.5 Frame renderer
 
 ## Phase 2 — Terminal & input
@@ -110,5 +110,11 @@
 - Deviations / follow-ups: `ansi.dart` uses top-level functions/constants instead of an `Ansi` class to satisfy `avoid_classes_with_only_static_members`; `Color` RGB channels are `r`/`g`/`b` to avoid shadowing `Color.red`/`green`/`blue` static constants.
 
 ### T1.3 — Text measurement & layout
-- Started: 2026-12-15T10:42:00-05:00
+- Started: 2026-12-15T10:42:00-05:00   Finished: 2026-12-15T10:45:00-05:00
+- Files: `lib/src/rendering/char_width.dart`, `lib/src/rendering/text_layout.dart`, `lib/interactive_console.dart`, `test/rendering/text_layout_test.dart`
+- Public API: `runeWidth`, `graphemeWidth`, `displayWidth`, `TextAlignment`, `TextOverflow`, `alignText`, `truncateText`, `layoutTextLines`.
+- Deviations / follow-ups: none.
+
+### T1.4 — Cell buffer & Canvas
+- Started: 2026-12-15T10:45:00-05:00
 -->
