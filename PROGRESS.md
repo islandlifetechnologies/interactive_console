@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T1.4 — Cell buffer & Canvas
-**Last updated:** 2026-12-15T10:45:00-05:00
+**Active task:** T1.5 — Frame renderer
+**Last updated:** 2026-12-15T10:49:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -20,8 +20,8 @@
 - [x] T1.1 Geometry
 - [x] T1.2 Colors & styles
 - [x] T1.3 Text measurement & layout
-- [~] T1.4 Cell buffer & Canvas
-- [ ] T1.5 Frame renderer
+- [x] T1.4 Cell buffer & Canvas
+- [~] T1.5 Frame renderer
 
 ## Phase 2 — Terminal & input
 - [ ] T2.1 Terminal interface + FakeTerminal
@@ -116,5 +116,11 @@
 - Deviations / follow-ups: none.
 
 ### T1.4 — Cell buffer & Canvas
-- Started: 2026-12-15T10:45:00-05:00
+- Started: 2026-12-15T10:45:00-05:00   Finished: 2026-12-15T10:49:00-05:00
+- Files: `lib/src/rendering/cell.dart`, `lib/src/rendering/border_style.dart`, `lib/src/rendering/canvas.dart`, `lib/interactive_console.dart`, `test/rendering/canvas_test.dart`
+- Public API: `Cell`, `BorderStyle`, `BorderChars`, `CellBuffer`, `Canvas`.
+- Deviations / follow-ups: none.
+
+### T1.5 — Frame renderer
+- Started: 2026-12-15T10:49:00-05:00
 -->

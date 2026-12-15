@@ -3,6 +3,9 @@ library;
 
 export 'src/foundation/geometry.dart';
 export 'src/rendering/ansi.dart';
+export 'src/rendering/border_style.dart';
+export 'src/rendering/canvas.dart';
+export 'src/rendering/cell.dart';
 export 'src/rendering/char_width.dart';
 export 'src/rendering/color.dart';
 export 'src/rendering/text_layout.dart';
