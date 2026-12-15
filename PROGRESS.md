@@ -7,7 +7,7 @@
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
 **Active task:** _none_
-**Last updated:** 2026-12-15T16:45:00-05:00
+**Last updated:** 2026-12-15T16:50:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -80,7 +80,7 @@
 - [x] T9.1 Examples
 - [x] T9.2 Keyboard accessibility audit
 - [x] T9.3 Documentation
-- [ ] T9.4 Hardening
+- [x] T9.4 Hardening
 - [ ] T9.5 run_builder migration guide
 
 ## Task Notes
@@ -378,4 +378,10 @@
 - Files: `README.md`, `CHANGELOG.md`
 - Public API: documentation only.
 - Deviations / follow-ups: none.
+
+### T9.4 — Hardening
+- Started: 2026-12-15T16:46:00-05:00   Finished: 2026-12-15T16:50:00-05:00
+- Files: `test/performance_test.dart`
+- Public API: n/a (verification suite).
+- Deviations / follow-ups: interactive TTY emulator checks skipped in headless environment; verified via `FakeTerminal` and `WidgetTester` (123 tests passing, 1000-row `ListView.builder` < 5 ms/frame).
 -->
