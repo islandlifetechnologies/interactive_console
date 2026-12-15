@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T3.4 — RenderWidget protocol
-**Last updated:** 2026-12-15T11:30:00-05:00
+**Active task:** T3.5 — Binding & run loop
+**Last updated:** 2026-12-15T11:36:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -33,8 +33,8 @@
 - [x] T3.1 Widget hierarchy
 - [x] T3.2 Element tree & BuildOwner
 - [x] T3.3 BuildContext & InheritedWidget
-- [~] T3.4 RenderWidget protocol
-- [ ] T3.5 Binding & run loop
+- [x] T3.4 RenderWidget protocol
+- [~] T3.5 Binding & run loop
 - [ ] T3.6 WidgetTester
 
 ## Phase 4 — Basic & layout widgets
@@ -170,5 +170,11 @@
 - Deviations / follow-ups: none.
 
 ### T3.4 — RenderWidget protocol
-- Started: 2026-12-15T11:30:00-05:00
+- Started: 2026-12-15T11:30:00-05:00   Finished: 2026-12-15T11:36:00-05:00
+- Files: `lib/src/framework/render_widget.dart`, `lib/src/framework/element.dart`, `lib/interactive_console.dart`, `test/framework/render_widget_test.dart`
+- Public API: `RenderLayoutContext`, `PaintContext`, `RenderWidget`, `SingleChildRenderWidget`, `MultiChildRenderWidget`, `RenderElement`, `SingleChildRenderElement`, `MultiChildRenderElement`.
+- Deviations / follow-ups: none.
+
+### T3.5 — Binding & run loop
+- Started: 2026-12-15T11:36:00-05:00
 -->

@@ -4,14 +4,19 @@ import 'package:meta/meta.dart';
 
 import '../foundation/geometry.dart';
 import '../foundation/key.dart';
+import '../rendering/canvas.dart';
 import '../terminal/capabilities.dart';
 import 'build_context.dart';
 import 'build_owner.dart';
 import 'inherited_widget.dart';
+import 'render_widget.dart';
 import 'widget.dart';
 
 /// Mutable instantiation of a [Widget] at a particular location in the tree.
 abstract class Element(var Widget _widget) implements BuildContext {
+  /// Optional layout data attached by an ancestor [RenderWidget] (e.g. Flex, Stack).
+  Object? parentData;
+
   var _capabilities = TerminalCapabilities.full;
   var _constraints = const BoxConstraints();
   Set<InheritedElement>? _dependencies;
@@ -22,6 +27,7 @@ abstract class Element(var Widget _widget) implements BuildContext {
   BuildOwner? _owner;
   var _paintOffset = Offset.zero;
   Element? _parent;
+  var _size = Size.zero;
   Object? _slot;
   var _terminalSize = Size.zero;
 
@@ -57,6 +63,9 @@ abstract class Element(var Widget _widget) implements BuildContext {
   /// The parent element in the tree, or `null` for the root.
   Element? get parent => _parent;
 
+  /// The resolved layout size from the most recent [performLayout].
+  Size get size => _size;
+
   /// Slot identifier assigned by the parent element.
   Object? get slot => _slot;
 
@@ -91,6 +100,15 @@ abstract class Element(var Widget _widget) implements BuildContext {
   void clearDirty() {
     _dirty = false;
   }
+
+  /// Computes the intrinsic height of this element for the given [width].
+  int computeIntrinsicHeight(int width, RenderLayoutContext context) => 0;
+
+  /// Computes the maximum intrinsic width of this element for the given [height].
+  int computeMaxIntrinsicWidth(int height, RenderLayoutContext context) => 0;
+
+  /// Computes the minimum intrinsic width of this element for the given [height].
+  int computeMinIntrinsicWidth(int height, RenderLayoutContext context) => 0;
 
   @override
   T? dependOnInheritedWidgetOfExactType<T extends Widget>() {
@@ -176,6 +194,22 @@ abstract class Element(var Widget _widget) implements BuildContext {
     if (key is GlobalKey) {
       key.attachElement(this);
     }
+  }
+
+  /// Lays out this element under [constraints] and returns its resolved [Size].
+  Size performLayout(BoxConstraints constraints, RenderLayoutContext context) {
+    updateBuildEnvironment(
+      capabilities: context.capabilities,
+      constraints: constraints,
+      terminalSize: context.terminalSize,
+    );
+    _size = constraints.smallest;
+    return _size;
+  }
+
+  /// Paints this element onto [canvas] and records its paint offset.
+  void performPaint(Canvas canvas) {
+    updatePaintOffset(canvas.origin);
   }
 
   /// Subclasses implement this to update their children from [widget].
@@ -333,6 +367,12 @@ abstract class Element(var Widget _widget) implements BuildContext {
     return result.cast<Element>();
   }
 
+  /// Updates the recorded layout [size].
+  @internal
+  void updateLayoutSize(Size size) {
+    _size = size;
+  }
+
   /// Updates the recorded paint [offset] from the last frame.
   @internal
   void updatePaintOffset(Offset offset) {
@@ -359,10 +399,47 @@ abstract class ComponentElement(super.widget) extends Element {
   Widget build();
 
   @override
+  int computeIntrinsicHeight(int width, RenderLayoutContext context) =>
+      _child?.computeIntrinsicHeight(width, context) ?? 0;
+
+  @override
+  int computeMaxIntrinsicWidth(int height, RenderLayoutContext context) =>
+      _child?.computeMaxIntrinsicWidth(height, context) ?? 0;
+
+  @override
+  int computeMinIntrinsicWidth(int height, RenderLayoutContext context) =>
+      _child?.computeMinIntrinsicWidth(height, context) ?? 0;
+
+  @override
   void mount(Element? parent, Object? slot) {
     super.mount(parent, slot);
     markDirtyInternal();
     performRebuild();
+  }
+
+  @override
+  Size performLayout(BoxConstraints constraints, RenderLayoutContext context) {
+    final constraintsChanged = _constraints != constraints;
+    updateBuildEnvironment(
+      capabilities: context.capabilities,
+      constraints: constraints,
+      terminalSize: context.terminalSize,
+    );
+    if (_dirty || constraintsChanged) {
+      markDirtyInternal();
+      performRebuild();
+    }
+    final resolved = _child != null
+        ? _child!.performLayout(constraints, context)
+        : constraints.smallest;
+    updateLayoutSize(resolved);
+    return resolved;
+  }
+
+  @override
+  void performPaint(Canvas canvas) {
+    updatePaintOffset(canvas.origin);
+    _child?.performPaint(canvas);
   }
 
   @override
