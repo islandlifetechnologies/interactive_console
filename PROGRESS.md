@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T4.2 — Box widgets
-**Last updated:** 2026-12-15T12:00:00-05:00
+**Active task:** T4.3 — Flex (Row/Column/Expanded/Flexible/Spacer)
+**Last updated:** 2026-12-15T12:12:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -39,8 +39,8 @@
 
 ## Phase 4 — Basic & layout widgets
 - [x] T4.1 Text & RichText
-- [~] T4.2 Box widgets
-- [ ] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
+- [x] T4.2 Box widgets
+- [~] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
 - [ ] T4.4 Decoration & overlay primitives
 - [ ] T4.5 Scaffold
 
@@ -194,5 +194,11 @@
 - Deviations / follow-ups: none.
 
 ### T4.2 — Box widgets
-- Started: 2026-12-15T12:00:00-05:00
+- Started: 2026-12-15T12:00:00-05:00   Finished: 2026-12-15T12:12:00-05:00
+- Files: `lib/src/widgets/basic.dart`, `lib/src/widgets/container.dart`, `lib/src/rendering/canvas.dart`, `lib/src/rendering/text_layout.dart`, `lib/interactive_console.dart`, `test/widgets/box_widgets_test.dart`
+- Public API: `Alignment`, `ConstrainedBox`, `SizedBox`, `Padding`, `Align`, `Center`, `ColoredBox`, `Container`.
+- Deviations / follow-ups: `Canvas.drawText` now preserves the underlying cell's `background` when `style.background == null` so `ColoredBox`/`Container` backgrounds show behind `Text` children; fixed `layoutTextLines` height-truncation ellipsis when a line exactly fills `maxWidth`. `Container.border` will be added in T4.4.
+
+### T4.3 — Flex (Row/Column/Expanded/Flexible/Spacer)
+- Started: 2026-12-15T12:12:00-05:00
 -->

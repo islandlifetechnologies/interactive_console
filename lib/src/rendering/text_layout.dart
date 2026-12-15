@@ -99,18 +99,13 @@ List<String> layoutTextLines(
     final isLast = i == visible.length - 1;
     if (maxWidth != null) {
       if (isLast && truncated && overflow == TextOverflow.ellipsis) {
-        if (displayWidth(line) >= maxWidth) {
-          line = truncateText(line, maxWidth, overflow: TextOverflow.ellipsis);
+        if (maxWidth == 1) {
+          line = '…';
         } else {
-          line = truncateText(
-            '$line…',
-            maxWidth,
-            overflow: TextOverflow.ellipsis,
-          );
-          if (!line.endsWith('…') && maxWidth >= 1) {
-            line =
-                '${truncateText(line, maxWidth - 1, overflow: TextOverflow.clip)}…';
-          }
+          final prefix = displayWidth(line) >= maxWidth
+              ? truncateText(line, maxWidth - 1, overflow: TextOverflow.clip)
+              : line;
+          line = '$prefix…';
         }
       } else if (displayWidth(line) > maxWidth) {
         line = truncateText(line, maxWidth, overflow: overflow);

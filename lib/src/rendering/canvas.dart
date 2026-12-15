@@ -153,13 +153,14 @@ class const Canvas({
         final gx = origin.dx + col;
         final gy = origin.dy + row;
         if (_inClip(x: gx, y: gy) && _inClip(x: gx + 1, y: gy)) {
+          final resolvedStyle = _resolveStyle(style: style, x: gx, y: gy);
           buffer.setCell(
-            cell: Cell(grapheme: g, style: style),
+            cell: Cell(grapheme: g, style: resolvedStyle),
             x: gx,
             y: gy,
           );
           buffer.setCell(
-            cell: Cell.continuation(style: style),
+            cell: Cell.continuation(style: resolvedStyle),
             x: gx + 1,
             y: gy,
           );
@@ -219,10 +220,26 @@ class const Canvas({
     if (!_inClip(x: gx, y: gy)) {
       return;
     }
+    final resolvedStyle = _resolveStyle(style: style, x: gx, y: gy);
     buffer.setCell(
-      cell: Cell(grapheme: grapheme, style: style),
+      cell: Cell(grapheme: grapheme, style: resolvedStyle),
       x: gx,
       y: gy,
     );
+  }
+
+  TextStyle _resolveStyle({
+    required TextStyle style,
+    required int x,
+    required int y,
+  }) {
+    if (style.background != null) {
+      return style;
+    }
+    final existingBg = buffer.cellAt(x: x, y: y).style.background;
+    if (existingBg == null) {
+      return style;
+    }
+    return style.copyWith(background: existingBg);
   }
 }
