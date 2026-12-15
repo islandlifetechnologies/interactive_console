@@ -30,6 +30,9 @@ typedef InputEventHandler = bool Function(ConsoleInputEvent event);
 
 /// Controller exposed to widgets via [ConsoleApp.of].
 abstract interface class const ConsoleAppController() {
+  /// Application-wide fallback hotkeys.
+  List<Hotkey> get globalHotkeys;
+
   /// Exits the running [runConsoleApp] loop and restores the terminal.
   void exit();
 
@@ -397,6 +400,12 @@ Future<void> runConsoleApp(
 
 class const _BindingController(final ConsoleBinding _binding)
     implements ConsoleAppController {
+  @override
+  List<Hotkey> get globalHotkeys => _binding.globalHotkeys.entries
+      .where((e) => e.value != null)
+      .map((e) => e.key)
+      .toList();
+
   @override
   void exit() => _binding.exit();
 

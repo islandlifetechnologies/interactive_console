@@ -7,6 +7,7 @@ import '../framework/widget.dart';
 import '../input/hotkey.dart';
 import '../input/key_event.dart';
 import '../input/logical_key.dart';
+import 'help_dialog.dart';
 
 /// Public interface of a mounted [Screen], accessible via [Screen.of].
 abstract interface class const ScreenController() {
@@ -98,6 +99,7 @@ class _ScreenState() extends State<Screen> implements ScreenController {
   @override
   void initState() {
     super.initState();
+    Screen.onShowHelp ??= showScreenHelpDialog;
     _scope = FocusScopeNode(
       debugLabel: widget.title ?? 'Screen',
       onFocusedNodeLost: handleFocusedNodeLost,

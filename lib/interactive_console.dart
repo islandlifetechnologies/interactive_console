@@ -22,6 +22,7 @@ export 'src/input/logical_key.dart';
 export 'src/navigation/alert_dialog.dart';
 export 'src/navigation/confirm_dialog.dart';
 export 'src/navigation/dialog.dart';
+export 'src/navigation/help_dialog.dart';
 export 'src/navigation/navigator.dart';
 export 'src/navigation/overlay.dart';
 export 'src/navigation/route.dart';

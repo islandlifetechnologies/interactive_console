@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T7.8 — HelpDialog & Screen help
-**Last updated:** 2026-12-15T15:08:00-05:00
+**Active task:** T8.1 — HotkeyBar & KeyHint
+**Last updated:** 2026-12-15T15:20:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -64,10 +64,10 @@
 - [x] T7.5 ChoiceList
 - [x] T7.6 TextBox
 - [x] T7.7 Tabs
-- [~] T7.8 HelpDialog & Screen help
+- [x] T7.8 HelpDialog & Screen help
 
 ## Phase 8 — run_builder-derived & extended widgets
-- [ ] T8.1 HotkeyBar & KeyHint
+- [~] T8.1 HotkeyBar & KeyHint
 - [ ] T8.2 DotLeader / LeaderRow
 - [ ] T8.3 Status, time & Spinner widgets
 - [ ] T8.4 Async builders & notifiers
@@ -308,5 +308,11 @@
 - Deviations / follow-ups: none.
 
 ### T7.8 — HelpDialog & Screen help
-- Started: 2026-12-15T15:08:00-05:00
+- Started: 2026-12-15T15:08:00-05:00   Finished: 2026-12-15T15:20:00-05:00
+- Files: `lib/src/navigation/help_dialog.dart`, `lib/src/navigation/screen.dart`, `lib/src/framework/binding.dart`, `lib/interactive_console.dart`, `test/navigation/help_dialog_test.dart`
+- Public API: `showScreenHelpDialog`, `showHelpDialog`, `HelpDialog`, plus `ConsoleAppController.globalHotkeys`.
+- Deviations / follow-ups: none.
+
+### T8.1 — HotkeyBar & KeyHint
+- Started: 2026-12-15T15:20:00-05:00
 -->
