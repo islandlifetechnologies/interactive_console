@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T7.6 — TextBox
-**Last updated:** 2026-12-15T14:46:00-05:00
+**Active task:** T7.7 — Tabs
+**Last updated:** 2026-12-15T15:00:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -62,8 +62,8 @@
 - [x] T7.3 Table
 - [x] T7.4 Checkbox & RadioButton
 - [x] T7.5 ChoiceList
-- [~] T7.6 TextBox
-- [ ] T7.7 Tabs
+- [x] T7.6 TextBox
+- [~] T7.7 Tabs
 - [ ] T7.8 HelpDialog & Screen help
 
 ## Phase 8 — run_builder-derived & extended widgets
@@ -296,5 +296,11 @@
 - Deviations / follow-ups: none.
 
 ### T7.6 — TextBox
-- Started: 2026-12-15T14:46:00-05:00
+- Started: 2026-12-15T14:46:00-05:00   Finished: 2026-12-15T15:00:00-05:00
+- Files: `lib/src/widgets/text_box.dart`, `lib/interactive_console.dart`, `test/widgets/text_box_test.dart`
+- Public API: `TextEditingController`, `TextBox`.
+- Deviations / follow-ups: none.
+
+### T7.7 — Tabs
+- Started: 2026-12-15T15:00:00-05:00
 -->
