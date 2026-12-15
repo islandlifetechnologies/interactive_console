@@ -2,3 +2,4 @@
 library;
 
 export 'src/terminal/fake_terminal.dart';
+export 'src/testing/widget_tester.dart';

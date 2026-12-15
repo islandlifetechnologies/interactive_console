@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:clock/clock.dart';
+import 'package:meta/meta.dart';
 
 import '../foundation/geometry.dart';
 import '../input/hotkey.dart';
@@ -128,6 +129,10 @@ class ConsoleBinding({
     _startInputAndResize();
     drawFrame();
   }
+
+  /// Dispatches a [ConsoleInputEvent] directly (for testing).
+  @internal
+  void dispatchEvent(ConsoleInputEvent event) => _handleInputEvent(event);
 
   /// Releases subscriptions, unmounts the tree, and disposes the [KeyParser].
   void dispose() {

@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T3.6 — WidgetTester
-**Last updated:** 2026-12-15T11:45:00-05:00
+**Active task:** T4.1 — Text & RichText
+**Last updated:** 2026-12-15T11:52:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -35,10 +35,10 @@
 - [x] T3.3 BuildContext & InheritedWidget
 - [x] T3.4 RenderWidget protocol
 - [x] T3.5 Binding & run loop
-- [~] T3.6 WidgetTester
+- [x] T3.6 WidgetTester
 
 ## Phase 4 — Basic & layout widgets
-- [ ] T4.1 Text & RichText
+- [~] T4.1 Text & RichText
 - [ ] T4.2 Box widgets
 - [ ] T4.3 Flex (Row/Column/Expanded/Flexible/Spacer)
 - [ ] T4.4 Decoration & overlay primitives
@@ -182,5 +182,11 @@
 - Deviations / follow-ups: `runConsoleApp` bridges errors out of `runZonedGuarded` via an external `Completer` so awaiting errors across the error-zone boundary completes cleanly.
 
 ### T3.6 — WidgetTester
-- Started: 2026-12-15T11:45:00-05:00
+- Started: 2026-12-15T11:45:00-05:00   Finished: 2026-12-15T11:52:00-05:00
+- Files: `lib/src/testing/widget_tester.dart`, `lib/src/framework/binding.dart`, `lib/testing.dart`, `test/testing/widget_tester_test.dart`
+- Public API: `Finder`, `find`, `testWidgets`, `WidgetTester`.
+- Deviations / follow-ups: `find` is a top-level const `_Finders` instance to satisfy `avoid_classes_with_only_static_members`.
+
+### T4.1 — Text & RichText
+- Started: 2026-12-15T11:52:00-05:00
 -->
