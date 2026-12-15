@@ -6,8 +6,8 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Active task:** T8.5 — ProgressBar
-**Last updated:** 2026-12-15T15:56:00-05:00
+**Active task:** T8.6 — Visibility
+**Last updated:** 2026-12-15T16:02:00-05:00
 
 ## Resolved Decisions
 - [x] Row = horizontal, Column = vertical (Flutter semantics). Confirmed 2026-12-15.
@@ -71,8 +71,8 @@
 - [x] T8.2 DotLeader / LeaderRow
 - [x] T8.3 Status, time & Spinner widgets
 - [x] T8.4 Async builders & notifiers
-- [~] T8.5 ProgressBar
-- [ ] T8.6 Visibility
+- [x] T8.5 ProgressBar
+- [~] T8.6 Visibility
 - [ ] T8.7 LogView
 - [ ] T8.8 Toast / Snackbar
 
@@ -338,5 +338,11 @@
 - Deviations / follow-ups: none.
 
 ### T8.5 — ProgressBar
-- Started: 2026-12-15T15:56:00-05:00
+- Started: 2026-12-15T15:56:00-05:00   Finished: 2026-12-15T16:02:00-05:00
+- Files: `lib/src/widgets/progress_bar.dart`, `lib/interactive_console.dart`, `test/widgets/progress_bar_test.dart`
+- Public API: `ProgressBar`.
+- Deviations / follow-ups: none.
+
+### T8.6 — Visibility
+- Started: 2026-12-15T16:02:00-05:00
 -->
