@@ -99,6 +99,34 @@ void main() {
       await tester.sendKey(LogicalKey.arrowDown); // B (bottom edge) -> Done
       expect(tester.focused!.focusNode.debugLabel, 'Button');
     });
+
+    testWidgets('toggleOnEnter: false lets Enter bubble while Space toggles', (
+      tester,
+    ) async {
+      var toggles = 0;
+      var enterBubbled = 0;
+
+      await tester.pumpWidget(
+        Screen(
+          canPop: false,
+          hotkeys: {Hotkey.enter: () => enterBubbled++},
+          child: ChoiceList<String>(
+            autofocus: true,
+            choices: const [Choice(child: Text('A'), value: 'a')],
+            onChanged: (_, _) => toggles++,
+            selected: const {},
+            toggleOnEnter: false,
+          ),
+        ),
+      );
+
+      await tester.sendKey(LogicalKey.enter);
+      expect(toggles, 0);
+      expect(enterBubbled, 1);
+
+      await tester.sendKey(LogicalKey.space);
+      expect(toggles, 1);
+    });
   });
 }
 

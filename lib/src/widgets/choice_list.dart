@@ -94,6 +94,12 @@ class const ChoiceList<T>({
 
   /// Whether to show a scrollbar when [choices] exceed the viewport height.
   final bool showScrollbar = true,
+
+  /// Whether pressing `Enter` toggles the focused choice (in addition to `Space`).
+  ///
+  /// Set to `false` when `Enter` should bubble to a parent `Screen` hotkey
+  /// (e.g., submitting the selection).
+  final bool toggleOnEnter = true,
 }) extends InteractiveStatefulWidget {
   this : super(enabled: (enabled ?? true) && onChanged != null);
 
@@ -183,7 +189,8 @@ class _ChoiceListState<T>()
       _moveCursor(widget.choices.length - 1);
       return KeyResult.handled;
     }
-    if (event.key == LogicalKey.space || event.key == LogicalKey.enter) {
+    if (event.key == LogicalKey.space ||
+        (widget.toggleOnEnter && event.key == LogicalKey.enter)) {
       onActivate();
       return KeyResult.handled;
     }
