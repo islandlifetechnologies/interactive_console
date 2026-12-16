@@ -104,6 +104,7 @@ class _PackageSelectorScreenState() extends State<_PackageSelectorScreen> {
                     choices: choices,
                     onChanged: _onChoiceChanged,
                     selected: _selected,
+                    toggleOnEnter: false,
                   ),
                 ),
               ),

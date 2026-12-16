@@ -81,7 +81,7 @@ Every user-interactive widget extends `InteractiveStatefulWidget` and mixes in `
 
 1. **App / Global Hotkeys**: `ConsoleBinding.globalHotkeys` (including `Ctrl+C` exit unless disabled).
 2. **Focused `InteractiveWidget`**: The currently focused widget's `State.onKey(KeyEvent)`. Returning `KeyResult.handled` stops propagation; `KeyResult.ignored` bubbles up.
-3. **Focus Traversal**: `Tab` moves to the next enabled `InteractiveWidget` in tree order (`Shift+Tab` moves backward), wrapping within the active `FocusScope` (such as a `Screen` or modal `Dialog`). Arrow keys move focus spatially when not consumed by the focused widget.
+3. **Focus Traversal**: `Tab` moves to the next enabled `InteractiveWidget` in tree order (`Shift+Tab` moves backward), wrapping within the active `FocusScope` (such as a `Screen` or modal `Dialog`). When not consumed by the focused widget, `Right`/`Down` move forward and `Left`/`Up` move backward.
 4. **Screen / Dialog Hotkeys**: Active `Screen.hotkeys` (or `DialogRoute` `Esc` dismissal), plus `?` / `F1` to open `HelpDialog` automatically when `Screen.showHelp` is `true`.
 5. **Screen `canPop` Default**: `Esc` pops the current `Screen` from `Navigator` when `Screen.canPop` is `true` and `Hotkey.escape` is not overridden.
 

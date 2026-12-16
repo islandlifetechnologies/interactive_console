@@ -5,21 +5,6 @@ import 'focus_node.dart';
 import 'focus_scope.dart';
 import 'interactive.dart';
 
-/// Cardinal direction for directional focus traversal.
-enum TraversalDirection {
-  /// Move focus upward.
-  up,
-
-  /// Move focus downward.
-  down,
-
-  /// Move focus leftward.
-  left,
-
-  /// Move focus rightward.
-  right,
-}
-
 /// Moves focus to the first eligible widget in [scope] (preferring
 /// `autofocus` widgets) when [scope.focusedNode] is `null`.
 void ensureInitialFocus(FocusScopeNode scope) {
@@ -47,7 +32,9 @@ void handleFocusedNodeLost(FocusScopeNode scope) {
   }
 }
 
-/// Handles Tab, Shift+Tab, and directional arrow fallthrough on [scope].
+/// Handles Tab, Shift+Tab, and forward/back arrow traversal on [scope].
+///
+/// `Up` and `Left` move backward; `Down` and `Right` move forward.
 KeyResult handleFocusTraversal(FocusScopeNode scope, KeyEvent event) {
   if (event.ctrl || event.alt) {
     return KeyResult.ignored;
@@ -60,78 +47,11 @@ KeyResult handleFocusTraversal(FocusScopeNode scope, KeyEvent event) {
     return KeyResult.ignored;
   }
   final moved = switch (event.key) {
-    LogicalKey.arrowUp => moveFocusDirection(scope, TraversalDirection.up),
-    LogicalKey.arrowDown => moveFocusDirection(scope, TraversalDirection.down),
-    LogicalKey.arrowLeft => moveFocusDirection(scope, TraversalDirection.left),
-    LogicalKey.arrowRight => moveFocusDirection(
-      scope,
-      TraversalDirection.right,
-    ),
+    LogicalKey.arrowUp || LogicalKey.arrowLeft => moveFocusPrevious(scope),
+    LogicalKey.arrowDown || LogicalKey.arrowRight => moveFocusNext(scope),
     _ => false,
   };
   return moved ? KeyResult.handled : KeyResult.ignored;
-}
-
-/// Moves focus to the nearest [InteractiveWidget] in [direction], if any.
-bool moveFocusDirection(FocusScopeNode scope, TraversalDirection direction) {
-  final ordered = orderedInteractiveNodes(scope);
-  if (ordered.length <= 1) {
-    return false;
-  }
-  final currentNode = scope.focusedNode;
-  if (currentNode == null) {
-    scope.setFocus(ordered.first.focusNode);
-    return true;
-  }
-  final currentRect = currentNode.focusRect;
-  final cx = currentRect.left + currentRect.width / 2.0;
-  final cy = currentRect.top + currentRect.height / 2.0;
-
-  InteractiveWidget? best;
-  var bestScore = double.infinity;
-
-  for (final candidate in ordered) {
-    if (candidate.focusNode == currentNode) {
-      continue;
-    }
-    final r = candidate.focusRect;
-    final tx = r.left + r.width / 2.0;
-    final ty = r.top + r.height / 2.0;
-    final dx = tx - cx;
-    final dy = ty - cy;
-
-    final inDirection = switch (direction) {
-      TraversalDirection.up => dy < -0.5,
-      TraversalDirection.down => dy > 0.5,
-      TraversalDirection.left => dx < -0.5,
-      TraversalDirection.right => dx > 0.5,
-    };
-    if (!inDirection) {
-      continue;
-    }
-
-    final primary =
-        (direction == TraversalDirection.up ||
-            direction == TraversalDirection.down)
-        ? dy.abs()
-        : dx.abs();
-    final secondary =
-        (direction == TraversalDirection.up ||
-            direction == TraversalDirection.down)
-        ? dx.abs()
-        : dy.abs();
-    final score = primary + secondary * 2.0;
-    if (score < bestScore) {
-      bestScore = score;
-      best = candidate;
-    }
-  }
-
-  if (best != null) {
-    scope.setFocus(best.focusNode);
-    return true;
-  }
-  return false;
 }
 
 /// Moves focus to the next [InteractiveWidget] in traversal order (wrapping).

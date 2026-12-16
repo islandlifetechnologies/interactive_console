@@ -176,7 +176,7 @@ class _HelpDialogState() extends State<HelpDialog> {
           heading: 'Navigation',
           rows: const [
             ['[Tab] / [Shift+Tab]', 'Next / previous control'],
-            ['[↑] [↓] [←] [→]', 'Move inside or between controls'],
+            ['[←] [↑] / [→] [↓]', 'Previous / next control'],
             ['[Enter] / [Space]', 'Activate or toggle'],
             ['[Esc]', 'Back / close dialog'],
           ],

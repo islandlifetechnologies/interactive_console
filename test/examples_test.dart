@@ -25,10 +25,9 @@ void main() {
       await tester.sendKey(LogicalKey.character, character: 'a');
       expect(tester.hasText('0/4 selected'), isTrue);
 
-      // Tab past Toggle All to Confirm button and activate it.
-      await tester.tab();
-      await tester.tab();
+      // Press Enter while ChoiceList is focused -> confirms without toggling.
       await tester.sendKey(LogicalKey.enter);
+      expect(tester.hasText('0/4 selected'), isTrue);
       expect(tester.hasText('Confirmed 0 package(s)'), isTrue);
     });
 
@@ -85,6 +84,28 @@ void main() {
       expect(tester.hasText('PASS'), isTrue);
       expect(tester.hasText('12:00:00'), isTrue);
       expect(tester.hasText('75%'), isTrue);
+    });
+
+    testWidgets('GalleryApp input dialog shows hint and hides it on typing', (
+      tester,
+    ) async {
+      await tester.pumpWidget(GalleryApp(now: DateTime(2026, 1, 1, 12, 0, 0)));
+
+      // Open the popup text input dialog via hotkey 'i'.
+      await tester.sendKey(LogicalKey.character, character: 'i');
+      expect(tester.hasText('Enter Value'), isTrue);
+      expect(tester.hasText('Type something here...'), isTrue);
+
+      // Typing text makes the hint disappear.
+      await tester.sendText('Dart');
+      expect(tester.hasText('Type something here...'), isFalse);
+      expect(tester.hasText('Dart'), isTrue);
+
+      // Submitting closes the dialog and displays the entered value.
+      await tester.sendKey(LogicalKey.enter);
+      await tester.pump();
+      expect(tester.hasText('Enter Value'), isFalse);
+      expect(tester.hasText('Entered: Dart'), isTrue);
     });
   });
 }

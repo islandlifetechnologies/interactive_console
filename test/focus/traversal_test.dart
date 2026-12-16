@@ -108,11 +108,15 @@ void main() {
         await tester.tab();
         expect((tester.focused! as State).widget.key, const Key('top-left'));
 
-        // ArrowRight moves to top-right; ArrowDown moves to bottom.
+        // ArrowRight and ArrowDown move forward; ArrowLeft and ArrowUp move back.
         await tester.sendKey(LogicalKey.arrowRight);
         expect((tester.focused! as State).widget.key, const Key('top-right'));
         await tester.sendKey(LogicalKey.arrowDown);
         expect((tester.focused! as State).widget.key, const Key('bottom'));
+        await tester.sendKey(LogicalKey.arrowLeft);
+        expect((tester.focused! as State).widget.key, const Key('top-right'));
+        await tester.sendKey(LogicalKey.arrowUp);
+        expect((tester.focused! as State).widget.key, const Key('top-left'));
       },
     );
 

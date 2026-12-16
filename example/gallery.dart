@@ -26,6 +26,7 @@ class _GalleryScreenState() extends State<_GalleryScreen> {
   final _textController = TextEditingController(text: 'hello');
   var _buttonCount = 0;
   var _checkboxValue = true;
+  String? _lastPromptInput;
   var _radioGroup = 'dark';
 
   @override
@@ -33,6 +34,45 @@ class _GalleryScreenState() extends State<_GalleryScreen> {
     _tabController.dispose();
     _textController.dispose();
     super.dispose();
+  }
+
+  Future<void> _openInputDialog() async {
+    final controller = TextEditingController();
+    try {
+      final result = await showAlertDialog<String>(
+        context,
+        actions: [
+          Button.text('Cancel', onActivate: () => Navigator.of(context).pop()),
+          Button.text(
+            'Submit',
+            onActivate: () => Navigator.of(context).pop(controller.text),
+          ),
+        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('Type a note below:'),
+            const SizedBox(height: 1),
+            TextBox(
+              autofocus: true,
+              controller: controller,
+              onSubmitted: (value) => Navigator.of(context).pop(value),
+              placeholder: 'Type something here...',
+            ),
+          ],
+        ),
+        maxWidth: 44,
+        title: const Text('Enter Value'),
+      );
+      if (mounted && result != null && result.isNotEmpty) {
+        setState(() {
+          _lastPromptInput = result;
+        });
+      }
+    } finally {
+      controller.dispose();
+    }
   }
 
   @override
@@ -53,6 +93,11 @@ class _GalleryScreenState() extends State<_GalleryScreen> {
                 child: Text('Clicked: $_buttonCount'),
               ),
               const SizedBox(width: 2),
+              Button(
+                onActivate: _openInputDialog,
+                child: const Text('Prompt Input...'),
+              ),
+              const SizedBox(width: 2),
               Checkbox(
                 label: const Text('Enable feature'),
                 onChanged: (v) => setState(() => _checkboxValue = v ?? false),
@@ -60,6 +105,13 @@ class _GalleryScreenState() extends State<_GalleryScreen> {
               ),
             ],
           ),
+          if (_lastPromptInput != null) ...[
+            const SizedBox(height: 1),
+            StatusText(
+              'Entered: $_lastPromptInput',
+              level: StatusLevel.success,
+            ),
+          ],
           const SizedBox(height: 1),
           Row(
             children: [
@@ -152,6 +204,7 @@ class _GalleryScreenState() extends State<_GalleryScreen> {
     return Screen(
       canPop: false,
       hotkeys: {
+        Hotkey.char('i', label: 'Prompt Input'): _openInputDialog,
         Hotkey.char('q', label: 'Quit'): () => Navigator.of(context).pop(),
       },
       title: 'Widget Gallery',
