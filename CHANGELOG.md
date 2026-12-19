@@ -1,4 +1,4 @@
-## 0.1.0
+## 1.0.0
 
 - Initial release of `interactive_console`.
 - Added ANSI/Unicode cell rendering (`Canvas`, `FrameRenderer`, `TerminalCapabilities`, `IoTerminal`, `FakeTerminal`).

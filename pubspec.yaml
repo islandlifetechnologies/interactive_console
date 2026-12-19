@@ -1,6 +1,6 @@
 name: interactive_console
 description: A reusable, composable terminal UI package for Dart modeled on Flutter/jaspr.
-version: 0.1.0
+version: 1.0.0
 repository: https://github.com/islandlifetechnologies/interactive_console
 
 environment:
