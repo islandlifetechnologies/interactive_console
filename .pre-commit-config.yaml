@@ -2,21 +2,19 @@ repos:
   - repo: https://github.com/islandlifetechnologies/gh_tools
     rev: v1.2.1+1
     hooks:
+      - id: monorepo
+        name: monorepo
+        priority: 1
       - id: check-version
         priority: 1
-      - id: pub-get
-        priority: 1
-      - id: build-runner
-        priority: 1
-      - id: format
+      - id: all
+        name: interactive_console
+        args: ["--path=packages/interactive_console"]
+        files: ^packages/interactive_console/
         priority: 2
-      - id: analyze
+      - id: all
+        name: interactive_console_test
+        args: ["--path=packages/interactive_console_test"]
+        files: ^packages/interactive_console_test/
         priority: 2
-      - id: test
-        priority: 2
-      - id: integration-test
-        priority: 2
-      - id: changelog-version
-        priority: 2
-      - id: branch-version
-        priority: 2
+

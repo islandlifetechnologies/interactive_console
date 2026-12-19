@@ -9,12 +9,47 @@ on:
   pull_request:
     branches: [main]
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+env:
+  filters: |
+    interactive_console:
+      paths: [packages/interactive_console/**]
+    interactive_console_test:
+      paths: [packages/interactive_console_test/**]
 
+jobs:
+  detect_changes:
+    name: "Detect Changes"
+    runs-on: ubuntu-latest
+    outputs:
+      CHANGES: ${{ steps.detect_changes.outputs.CHANGES }}
+      CHANGES_ARRAY: ${{ steps.detect_changes.outputs.CHANGES_ARRAY }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout Code Base
+        uses: actions/checkout@v7
+
+      - uses: islandlifetechnologies/gh_tools@v1
+
+      - name: Look for Changes
+        id: detect_changes
+        shell: bash
+        run: |
+          detect_changes \
+            --filters "${{ env.filters }}" \
+            --token "${{ secrets.GITHUB_TOKEN }}"
+
+  validate:
+    needs:
+      - detect_changes
+    if: ${{ needs.detect_changes.outputs.CHANGES_ARRAY != '[]' && needs.detect_changes.outputs.CHANGES_ARRAY != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.detect_changes.outputs.CHANGES_ARRAY) }}
+    name: "Validate ${{ matrix.package }}"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code Base
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -23,7 +58,7 @@ jobs:
       - name: Scan Pubspec
         id: pubspec
         shell: bash
-        run: scan_pubspec
+        run: scan_pubspec --pubspec "packages/${{ matrix.package }}/pubspec.yaml"
 
       - name: Setup Flutter SDK
         if: steps.pubspec.outputs.PUBSPEC_FLUTTER_SDK == 'true'
@@ -33,18 +68,18 @@ jobs:
         if: steps.pubspec.outputs.PUBSPEC_FLUTTER_SDK != 'true'
         uses: dart-lang/setup-dart@v1
 
-      - name: Validate
+      - name: Validate ${{ matrix.package }}
         shell: bash
         run: |
           set -e
 
-          dart_pre_commit --step=pub-get
-          dart_pre_commit --step=build-runner
-          dart_pre_commit --step=format-fail
-          dart_pre_commit --step=analyze
-          dart_pre_commit --step=test
-          dart_pre_commit --step=integration-test
-          dart_pre_commit --step=changelog-version
-          dart_pre_commit --step=branch-version
-          dart_pre_commit --step=publish-dry-run
+          dart_pre_commit --step=pub-get --path="packages/${{ matrix.package }}"
+          dart_pre_commit --step=build-runner --path="packages/${{ matrix.package }}"
+          dart_pre_commit --step=format-fail --path="packages/${{ matrix.package }}"
+          dart_pre_commit --step=analyze --path="packages/${{ matrix.package }}"
+          dart_pre_commit --step=test --path="packages/${{ matrix.package }}"
+          dart_pre_commit --step=integration-test --path="packages/${{ matrix.package }}"
+          dart_pre_commit --step=changelog-version --path="packages/${{ matrix.package }}"
+          dart_pre_commit --step=branch-version --path="packages/${{ matrix.package }}"
+          dart_pre_commit --step=publish-dry-run --path="packages/${{ matrix.package }}"
 

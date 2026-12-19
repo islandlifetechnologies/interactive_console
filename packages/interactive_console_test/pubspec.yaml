@@ -1,0 +1,17 @@
+name: interactive_console_test
+description: Widget testing utilities for interactive_console.
+version: 1.0.0
+repository: https://github.com/islandlifetechnologies/interactive_console
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  interactive_console: ^1.0.0
+  meta: ^1.16.0
+  test: ^1.31.2
+
+dev_dependencies:
+  ilt_lints: ^2.3.1
