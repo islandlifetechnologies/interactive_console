@@ -17,6 +17,8 @@ runners:
   - lint:
       runner: lint
       default: true
+      on-error:
+        - fix
   - test:
       runner: test
       default: true
